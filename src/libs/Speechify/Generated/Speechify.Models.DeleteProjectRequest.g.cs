@@ -4,12 +4,10 @@
 namespace Speechify
 {
     /// <summary>
-    /// Optional body for DELETE /v1/projects/{project_id}. Omit it to delete<br/>
-    /// a project that holds nothing - one that holds something is refused<br/>
-    /// with `409 project_not_empty` naming what is inside. Send<br/>
-    /// `mode: detach` to keep every resource and move it to the Default<br/>
-    /// project, or `mode: purge` with `confirm` equal to the project's exact<br/>
-    /// name to remove the project with its contents.
+    /// Leave the body out to delete an empty project. `mode: detach` moves everything to<br/>
+    /// the Default project. `mode: purge` deletes everything too, and needs the project's<br/>
+    /// exact name as `confirm`.<br/>
+    /// Example: {"mode":"purge","confirm":"Staging"}
     /// </summary>
     public sealed partial class DeleteProjectRequest
     {

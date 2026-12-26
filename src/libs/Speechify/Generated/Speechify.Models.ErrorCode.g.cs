@@ -9,7 +9,8 @@ namespace Speechify
     /// typed exception class. Status-code semantics:<br/>
     /// 4xx codes describe caller-fixable issues; 5xx codes describe<br/>
     /// server-side failures and are safe to retry with backoff for<br/>
-    /// idempotent requests.
+    /// idempotent requests.<br/>
+    /// Example: caller_not_found
     /// </summary>
     public enum ErrorCode
     {
@@ -160,6 +161,10 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
+        ConsentVerificationRequired,
+        /// <summary>
+        ///
+        /// </summary>
         ConsentVerificationUnavailable,
         /// <summary>
         ///
@@ -188,11 +193,19 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
+        ConversationCallInProgress,
+        /// <summary>
+        ///
+        /// </summary>
         ConversationChannelBound,
         /// <summary>
         ///
         /// </summary>
         ConversationClosed,
+        /// <summary>
+        ///
+        /// </summary>
+        ConversationNotAwaitingToolResults,
         /// <summary>
         ///
         /// </summary>
@@ -220,6 +233,10 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
+        CreditPurchasePaymentInProgress,
+        /// <summary>
+        ///
+        /// </summary>
         CreditPurchaseUnpaid,
         /// <summary>
         ///
@@ -241,6 +258,14 @@ namespace Speechify
         ///
         /// </summary>
         DurableRunsNotInPlan,
+        /// <summary>
+        ///
+        /// </summary>
+        EndpointMoved,
+        /// <summary>
+        ///
+        /// </summary>
+        EntitlementOverrideExists,
         /// <summary>
         ///
         /// </summary>
@@ -420,6 +445,10 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
+        PronunciationsUnsupported,
+        /// <summary>
+        ///
+        /// </summary>
         PurchasedNumbersNotIncluded,
         /// <summary>
         ///
@@ -469,6 +498,10 @@ namespace Speechify
         ///
         /// </summary>
         RouteWriteLimitReached,
+        /// <summary>
+        ///
+        /// </summary>
+        SafetyIdentifierBlocked,
         /// <summary>
         ///
         /// </summary>
@@ -644,7 +677,19 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
+        VoiceCloningUnavailableInRegion,
+        /// <summary>
+        ///
+        /// </summary>
+        VoiceNotCloneable,
+        /// <summary>
+        ///
+        /// </summary>
         VoiceNotFound,
+        /// <summary>
+        ///
+        /// </summary>
+        VoiceSampleMultipleSpeakers,
         /// <summary>
         ///
         /// </summary>
@@ -723,6 +768,7 @@ namespace Speechify
                 ErrorCode.ConsentPhraseMismatch => "consent_phrase_mismatch",
                 ErrorCode.ConsentRecordingUnusable => "consent_recording_unusable",
                 ErrorCode.ConsentSpeakerMismatch => "consent_speaker_mismatch",
+                ErrorCode.ConsentVerificationRequired => "consent_verification_required",
                 ErrorCode.ConsentVerificationUnavailable => "consent_verification_unavailable",
                 ErrorCode.ConsumerKeyNotFound => "consumer_key_not_found",
                 ErrorCode.ContactIdentifierConflict => "contact_identifier_conflict",
@@ -730,20 +776,25 @@ namespace Speechify
                 ErrorCode.ContactNotFound => "contact_not_found",
                 ErrorCode.ContactResolverNotFound => "contact_resolver_not_found",
                 ErrorCode.ContentPolicyViolation => "content_policy_violation",
+                ErrorCode.ConversationCallInProgress => "conversation_call_in_progress",
                 ErrorCode.ConversationChannelBound => "conversation_channel_bound",
                 ErrorCode.ConversationClosed => "conversation_closed",
+                ErrorCode.ConversationNotAwaitingToolResults => "conversation_not_awaiting_tool_results",
                 ErrorCode.ConversationNotFound => "conversation_not_found",
                 ErrorCode.ConversationNotReachable => "conversation_not_reachable",
                 ErrorCode.ConversationPromptNotFound => "conversation_prompt_not_found",
                 ErrorCode.ConversationTurnInProgress => "conversation_turn_in_progress",
                 ErrorCode.CredentialInUse => "credential_in_use",
                 ErrorCode.CredentialNotFound => "credential_not_found",
+                ErrorCode.CreditPurchasePaymentInProgress => "credit_purchase_payment_in_progress",
                 ErrorCode.CreditPurchaseUnpaid => "credit_purchase_unpaid",
                 ErrorCode.CrossProjectReference => "cross_project_reference",
                 ErrorCode.CustomModelInUse => "custom_model_in_use",
                 ErrorCode.CustomModelNotFound => "custom_model_not_found",
                 ErrorCode.DestinationNotAllowed => "destination_not_allowed",
                 ErrorCode.DurableRunsNotInPlan => "durable_runs_not_in_plan",
+                ErrorCode.EndpointMoved => "endpoint_moved",
+                ErrorCode.EntitlementOverrideExists => "entitlement_override_exists",
                 ErrorCode.FileNotFound => "file_not_found",
                 ErrorCode.FilePathTaken => "file_path_taken",
                 ErrorCode.FileStorageLimitReached => "file_storage_limit_reached",
@@ -788,6 +839,7 @@ namespace Speechify
                 ErrorCode.ProjectRestoreWindowExpired => "project_restore_window_expired",
                 ErrorCode.ProjectSpendLimitExceeded => "project_spend_limit_exceeded",
                 ErrorCode.ProjectTooLargeToPromote => "project_too_large_to_promote",
+                ErrorCode.PronunciationsUnsupported => "pronunciations_unsupported",
                 ErrorCode.PurchasedNumbersNotIncluded => "purchased_numbers_not_included",
                 ErrorCode.RateLimited => "rate_limited",
                 ErrorCode.RelayDisplacesAgent => "relay_displaces_agent",
@@ -801,6 +853,7 @@ namespace Speechify
                 ErrorCode.RouteUpstreamError => "route_upstream_error",
                 ErrorCode.RouteUpstreamRateLimited => "route_upstream_rate_limited",
                 ErrorCode.RouteWriteLimitReached => "route_write_limit_reached",
+                ErrorCode.SafetyIdentifierBlocked => "safety_identifier_blocked",
                 ErrorCode.ServiceAccountLimitReached => "service_account_limit_reached",
                 ErrorCode.ServiceAccountsNotInPlan => "service_accounts_not_in_plan",
                 ErrorCode.ServiceUnavailable => "service_unavailable",
@@ -844,7 +897,10 @@ namespace Speechify
                 ErrorCode.VerificationRequired => "verification_required",
                 ErrorCode.VoiceAgentsNotInPlan => "voice_agents_not_in_plan",
                 ErrorCode.VoiceCloningNotIncluded => "voice_cloning_not_included",
+                ErrorCode.VoiceCloningUnavailableInRegion => "voice_cloning_unavailable_in_region",
+                ErrorCode.VoiceNotCloneable => "voice_not_cloneable",
                 ErrorCode.VoiceNotFound => "voice_not_found",
+                ErrorCode.VoiceSampleMultipleSpeakers => "voice_sample_multiple_speakers",
                 ErrorCode.WatermarkAudioUnusable => "watermark_audio_unusable",
                 ErrorCode.WatermarkDetectionUnavailable => "watermark_detection_unavailable",
                 ErrorCode.WorkspaceFreeLimit => "workspace_free_limit",
@@ -898,6 +954,7 @@ namespace Speechify
                 "consent_phrase_mismatch" => ErrorCode.ConsentPhraseMismatch,
                 "consent_recording_unusable" => ErrorCode.ConsentRecordingUnusable,
                 "consent_speaker_mismatch" => ErrorCode.ConsentSpeakerMismatch,
+                "consent_verification_required" => ErrorCode.ConsentVerificationRequired,
                 "consent_verification_unavailable" => ErrorCode.ConsentVerificationUnavailable,
                 "consumer_key_not_found" => ErrorCode.ConsumerKeyNotFound,
                 "contact_identifier_conflict" => ErrorCode.ContactIdentifierConflict,
@@ -905,20 +962,25 @@ namespace Speechify
                 "contact_not_found" => ErrorCode.ContactNotFound,
                 "contact_resolver_not_found" => ErrorCode.ContactResolverNotFound,
                 "content_policy_violation" => ErrorCode.ContentPolicyViolation,
+                "conversation_call_in_progress" => ErrorCode.ConversationCallInProgress,
                 "conversation_channel_bound" => ErrorCode.ConversationChannelBound,
                 "conversation_closed" => ErrorCode.ConversationClosed,
+                "conversation_not_awaiting_tool_results" => ErrorCode.ConversationNotAwaitingToolResults,
                 "conversation_not_found" => ErrorCode.ConversationNotFound,
                 "conversation_not_reachable" => ErrorCode.ConversationNotReachable,
                 "conversation_prompt_not_found" => ErrorCode.ConversationPromptNotFound,
                 "conversation_turn_in_progress" => ErrorCode.ConversationTurnInProgress,
                 "credential_in_use" => ErrorCode.CredentialInUse,
                 "credential_not_found" => ErrorCode.CredentialNotFound,
+                "credit_purchase_payment_in_progress" => ErrorCode.CreditPurchasePaymentInProgress,
                 "credit_purchase_unpaid" => ErrorCode.CreditPurchaseUnpaid,
                 "cross_project_reference" => ErrorCode.CrossProjectReference,
                 "custom_model_in_use" => ErrorCode.CustomModelInUse,
                 "custom_model_not_found" => ErrorCode.CustomModelNotFound,
                 "destination_not_allowed" => ErrorCode.DestinationNotAllowed,
                 "durable_runs_not_in_plan" => ErrorCode.DurableRunsNotInPlan,
+                "endpoint_moved" => ErrorCode.EndpointMoved,
+                "entitlement_override_exists" => ErrorCode.EntitlementOverrideExists,
                 "file_not_found" => ErrorCode.FileNotFound,
                 "file_path_taken" => ErrorCode.FilePathTaken,
                 "file_storage_limit_reached" => ErrorCode.FileStorageLimitReached,
@@ -963,6 +1025,7 @@ namespace Speechify
                 "project_restore_window_expired" => ErrorCode.ProjectRestoreWindowExpired,
                 "project_spend_limit_exceeded" => ErrorCode.ProjectSpendLimitExceeded,
                 "project_too_large_to_promote" => ErrorCode.ProjectTooLargeToPromote,
+                "pronunciations_unsupported" => ErrorCode.PronunciationsUnsupported,
                 "purchased_numbers_not_included" => ErrorCode.PurchasedNumbersNotIncluded,
                 "rate_limited" => ErrorCode.RateLimited,
                 "relay_displaces_agent" => ErrorCode.RelayDisplacesAgent,
@@ -976,6 +1039,7 @@ namespace Speechify
                 "route_upstream_error" => ErrorCode.RouteUpstreamError,
                 "route_upstream_rate_limited" => ErrorCode.RouteUpstreamRateLimited,
                 "route_write_limit_reached" => ErrorCode.RouteWriteLimitReached,
+                "safety_identifier_blocked" => ErrorCode.SafetyIdentifierBlocked,
                 "service_account_limit_reached" => ErrorCode.ServiceAccountLimitReached,
                 "service_accounts_not_in_plan" => ErrorCode.ServiceAccountsNotInPlan,
                 "service_unavailable" => ErrorCode.ServiceUnavailable,
@@ -1019,7 +1083,10 @@ namespace Speechify
                 "verification_required" => ErrorCode.VerificationRequired,
                 "voice_agents_not_in_plan" => ErrorCode.VoiceAgentsNotInPlan,
                 "voice_cloning_not_included" => ErrorCode.VoiceCloningNotIncluded,
+                "voice_cloning_unavailable_in_region" => ErrorCode.VoiceCloningUnavailableInRegion,
+                "voice_not_cloneable" => ErrorCode.VoiceNotCloneable,
                 "voice_not_found" => ErrorCode.VoiceNotFound,
+                "voice_sample_multiple_speakers" => ErrorCode.VoiceSampleMultipleSpeakers,
                 "watermark_audio_unusable" => ErrorCode.WatermarkAudioUnusable,
                 "watermark_detection_unavailable" => ErrorCode.WatermarkDetectionUnavailable,
                 "workspace_free_limit" => ErrorCode.WorkspaceFreeLimit,

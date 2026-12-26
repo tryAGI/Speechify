@@ -4,7 +4,7 @@
 namespace Speechify
 {
     /// <summary>
-    /// Per-tier floor entitlements, keyed by tier string.
+    /// What each plan includes, by its name.
     /// </summary>
     public sealed partial class EntitlementsResponseCatalog
     {

@@ -4,100 +4,93 @@
 namespace Speechify
 {
     /// <summary>
-    /// A workspace webhook endpoint: a destination URL, the events it<br/>
-    /// subscribes to, and a server-minted HMAC signing secret. `secret` is<br/>
-    /// returned ONLY in the create and rotate-secret responses — store it<br/>
-    /// then; every other read omits it.<br/>
-    /// An endpoint is either scoped to one project (`project_id`) or<br/>
-    /// workspace-wide, and a workspace-wide endpoint receives events from<br/>
-    /// every project.
+    /// An address that receives your events, for one project (`project_id`) or for the<br/>
+    /// whole workspace. The signing `secret` is only in the reply to creating it or<br/>
+    /// rotating its secret.<br/>
+    /// Example: {"id":"whe_01kwxwcbyb6wk952swa0432cf1","url":"https://example.com/speechify/webhooks","enabled_events":["project.spend_budget.warning"],"description":"Example description.","disabled":false,"include":[],"api_version":"2026-06-28","secret":"whsec_demo\u2022\u2022\u2022\u20220000","created_at":"2026-06-24T18:03:11Z","updated_at":"2026-06-24T18:03:11Z"}
     /// </summary>
     public sealed partial class WebhookEndpoint
     {
         /// <summary>
-        /// Prefixed wire id (`whe_&lt;26 char Crockford base32&gt;`).
+        /// The id of the endpoint.<br/>
+        /// Example: whe_01kwxwcbyb6wk952swa0432cf1
         /// </summary>
+        /// <example>whe_01kwxwcbyb6wk952swa0432cf1</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
 
         /// <summary>
-        /// HTTPS destination Speechify POSTs signed events to.
+        /// The address we send events to.<br/>
+        /// Example: https://example.com/speechify/webhooks
         /// </summary>
+        /// <example>https://example.com/speechify/webhooks</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("url")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Url { get; set; }
 
         /// <summary>
-        /// The project whose events this endpoint receives (prefixed<br/>
-        /// external id). Null means workspace-wide - it receives every<br/>
-        /// project's events. Endpoints have no Default project.<br/>
-        /// An event is routed by the project frozen on the row that produced<br/>
-        /// it: a conversation's, an API key's, a run's (captured when the run<br/>
-        /// was created, so it does not move if the agent later does), and for<br/>
-        /// a `project.spend_budget.*` event the project itself. The<br/>
-        /// workspace-level events (`batch_call.*`, `workspace.spend_budget.*`,<br/>
-        /// `trigger.fire_failed`) belong to no project and reach workspace-wide<br/>
-        /// endpoints only, so a scoped endpoint subscribed to those alone is<br/>
-        /// refused with a 400 naming `enabled_events` rather than accepted<br/>
-        /// and never delivered to. A scoped endpoint records no delivery for<br/>
-        /// another project's events, so read its deliveries list next to the<br/>
-        /// project's own runs or conversations list.
+        /// The project whose events this endpoint gets. `null` means every project's.<br/>
+        /// Events of the workspace itself, such as `workspace.spend_budget.*`, go only to<br/>
+        /// endpoints without a project. An endpoint of a project that asks for nothing else<br/>
+        /// is refused with `400`.<br/>
+        /// Example: proj_01arz3ndektsv4rrffq69g5fav
         /// </summary>
+        /// <example>proj_01arz3ndektsv4rrffq69g5fav</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("project_id")]
         public string? ProjectId { get; set; }
 
         /// <summary>
-        /// The events this endpoint receives: a list of catalog event names<br/>
-        /// (see `WebhookEventType`) or `["*"]` for every event, current and<br/>
-        /// future.
+        /// The events it gets, such as `workspace.spend_budget.warning`, or `["*"]` for all<br/>
+        /// of them, later ones too.<br/>
+        /// Example: [project.spend_budget.warning]
         /// </summary>
+        /// <example>[project.spend_budget.warning]</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("enabled_events")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.Collections.Generic.IList<string> EnabledEvents { get; set; }
 
         /// <summary>
-        /// Per-event payload shaping. Deliveries are lean by default:<br/>
-        /// `data.object` carries only the resource GET snapshot. List heavy<br/>
-        /// collections here to have them appended under the event's `data`<br/>
-        /// alongside `object`, so receivers behind hard request-size caps stay<br/>
-        /// lean unless they opt in. Recognised keys (conversation events only):<br/>
-        /// `messages` (the full transcript) and `evaluations`. Empty = lean.
+        /// Extra data to add to an event, next to `data.object`. It is empty by default,<br/>
+        /// which keeps events small. The page of each event names what you can add.<br/>
+        /// Example: []
         /// </summary>
+        /// <example>[]</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("include")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.Collections.Generic.IList<string> Include { get; set; }
 
         /// <summary>
-        /// The dated payload shape this endpoint receives (`YYYY-MM-DD`), the<br/>
-        /// same versioning vocabulary the REST API uses. Every delivery is<br/>
-        /// rendered back to this version and carries it in the<br/>
-        /// `Speechify-Version` header and the payload's top-level `version`<br/>
-        /// field. Defaults to your workspace's current version at creation;<br/>
-        /// change it to opt into a newer shape.
+        /// The API version your events are written in, as `YYYY-MM-DD`. It is also in the<br/>
+        /// `Speechify-Version` header and in `version` of each event. A new endpoint gets<br/>
+        /// your workspace's current version.<br/>
+        /// Example: 2026-06-28
         /// </summary>
+        /// <example>2026-06-28</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("api_version")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.DateTime ApiVersion { get; set; }
 
         /// <summary>
-        /// Optional human-readable label for the endpoint.
+        /// A name for the endpoint, for you to read.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("description")]
         public string? Description { get; set; }
 
         /// <summary>
-        /// When true, Speechify stops delivering to this endpoint.
+        /// Whether it is paused.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("disabled")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required bool Disabled { get; set; }
 
         /// <summary>
-        /// The HMAC-SHA256 signing secret (`whsec_…`) used to verify the<br/>
-        /// `Speechify-Signature` header. Returned ONLY when the endpoint is<br/>
-        /// created or its secret is rotated — it is never shown again.
+        /// The secret (`whsec_...`) to check the `Speechify-Signature` header with, by<br/>
+        /// HMAC-SHA256. You see it once: when you create the endpoint, or rotate its<br/>
+        /// secret.<br/>
+        /// Example: whsec_demo••••0000
         /// </summary>
+        /// <example>whsec_demo••••0000</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("secret")]
         public string? Secret { get; set; }
 
@@ -125,60 +118,49 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="WebhookEndpoint" /> class.
         /// </summary>
         /// <param name="id">
-        /// Prefixed wire id (`whe_&lt;26 char Crockford base32&gt;`).
+        /// The id of the endpoint.<br/>
+        /// Example: whe_01kwxwcbyb6wk952swa0432cf1
         /// </param>
         /// <param name="url">
-        /// HTTPS destination Speechify POSTs signed events to.
+        /// The address we send events to.<br/>
+        /// Example: https://example.com/speechify/webhooks
         /// </param>
         /// <param name="enabledEvents">
-        /// The events this endpoint receives: a list of catalog event names<br/>
-        /// (see `WebhookEventType`) or `["*"]` for every event, current and<br/>
-        /// future.
+        /// The events it gets, such as `workspace.spend_budget.warning`, or `["*"]` for all<br/>
+        /// of them, later ones too.<br/>
+        /// Example: [project.spend_budget.warning]
         /// </param>
         /// <param name="include">
-        /// Per-event payload shaping. Deliveries are lean by default:<br/>
-        /// `data.object` carries only the resource GET snapshot. List heavy<br/>
-        /// collections here to have them appended under the event's `data`<br/>
-        /// alongside `object`, so receivers behind hard request-size caps stay<br/>
-        /// lean unless they opt in. Recognised keys (conversation events only):<br/>
-        /// `messages` (the full transcript) and `evaluations`. Empty = lean.
+        /// Extra data to add to an event, next to `data.object`. It is empty by default,<br/>
+        /// which keeps events small. The page of each event names what you can add.<br/>
+        /// Example: []
         /// </param>
         /// <param name="apiVersion">
-        /// The dated payload shape this endpoint receives (`YYYY-MM-DD`), the<br/>
-        /// same versioning vocabulary the REST API uses. Every delivery is<br/>
-        /// rendered back to this version and carries it in the<br/>
-        /// `Speechify-Version` header and the payload's top-level `version`<br/>
-        /// field. Defaults to your workspace's current version at creation;<br/>
-        /// change it to opt into a newer shape.
+        /// The API version your events are written in, as `YYYY-MM-DD`. It is also in the<br/>
+        /// `Speechify-Version` header and in `version` of each event. A new endpoint gets<br/>
+        /// your workspace's current version.<br/>
+        /// Example: 2026-06-28
         /// </param>
         /// <param name="disabled">
-        /// When true, Speechify stops delivering to this endpoint.
+        /// Whether it is paused.
         /// </param>
         /// <param name="createdAt"></param>
         /// <param name="updatedAt"></param>
         /// <param name="projectId">
-        /// The project whose events this endpoint receives (prefixed<br/>
-        /// external id). Null means workspace-wide - it receives every<br/>
-        /// project's events. Endpoints have no Default project.<br/>
-        /// An event is routed by the project frozen on the row that produced<br/>
-        /// it: a conversation's, an API key's, a run's (captured when the run<br/>
-        /// was created, so it does not move if the agent later does), and for<br/>
-        /// a `project.spend_budget.*` event the project itself. The<br/>
-        /// workspace-level events (`batch_call.*`, `workspace.spend_budget.*`,<br/>
-        /// `trigger.fire_failed`) belong to no project and reach workspace-wide<br/>
-        /// endpoints only, so a scoped endpoint subscribed to those alone is<br/>
-        /// refused with a 400 naming `enabled_events` rather than accepted<br/>
-        /// and never delivered to. A scoped endpoint records no delivery for<br/>
-        /// another project's events, so read its deliveries list next to the<br/>
-        /// project's own runs or conversations list.
+        /// The project whose events this endpoint gets. `null` means every project's.<br/>
+        /// Events of the workspace itself, such as `workspace.spend_budget.*`, go only to<br/>
+        /// endpoints without a project. An endpoint of a project that asks for nothing else<br/>
+        /// is refused with `400`.<br/>
+        /// Example: proj_01arz3ndektsv4rrffq69g5fav
         /// </param>
         /// <param name="description">
-        /// Optional human-readable label for the endpoint.
+        /// A name for the endpoint, for you to read.
         /// </param>
         /// <param name="secret">
-        /// The HMAC-SHA256 signing secret (`whsec_…`) used to verify the<br/>
-        /// `Speechify-Signature` header. Returned ONLY when the endpoint is<br/>
-        /// created or its secret is rotated — it is never shown again.
+        /// The secret (`whsec_...`) to check the `Speechify-Signature` header with, by<br/>
+        /// HMAC-SHA256. You see it once: when you create the endpoint, or rotate its<br/>
+        /// secret.<br/>
+        /// Example: whsec_demo••••0000
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

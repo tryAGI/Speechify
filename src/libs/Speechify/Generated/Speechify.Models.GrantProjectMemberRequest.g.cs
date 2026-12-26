@@ -4,13 +4,15 @@
 namespace Speechify
 {
     /// <summary>
-    ///
+    /// Example: {"user_id":"user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk"}
     /// </summary>
     public sealed partial class GrantProjectMemberRequest
     {
         /// <summary>
-        /// The prefixed user id of the workspace member to grant.
+        /// The id of the member.<br/>
+        /// Example: user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk
         /// </summary>
+        /// <example>user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("user_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string UserId { get; set; }
@@ -25,7 +27,8 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="GrantProjectMemberRequest" /> class.
         /// </summary>
         /// <param name="userId">
-        /// The prefixed user id of the workspace member to grant.
+        /// The id of the member.<br/>
+        /// Example: user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

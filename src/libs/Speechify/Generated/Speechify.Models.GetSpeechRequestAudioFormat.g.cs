@@ -4,7 +4,8 @@
 namespace Speechify
 {
     /// <summary>
-    /// The format for the output audio. Note, that the current default is "wav", but there's no guarantee it will not change in the future. We recommend always passing the specific param you expect.<br/>
+    /// The format of the audio. You get `wav` when you send none, but that can change,<br/>
+    /// so always send one. `output_format` gives you more control.<br/>
     /// Default Value: wav
     /// </summary>
     public enum GetSpeechRequestAudioFormat

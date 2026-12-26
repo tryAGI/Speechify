@@ -14,51 +14,46 @@ namespace Speechify
         /// typed exception class. Status-code semantics:<br/>
         /// 4xx codes describe caller-fixable issues; 5xx codes describe<br/>
         /// server-side failures and are safe to retry with backoff for<br/>
-        /// idempotent requests.
+        /// idempotent requests.<br/>
+        /// Example: caller_not_found
         /// </summary>
+        /// <example>caller_not_found</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("code")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Speechify.JsonConverters.ErrorCodeJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::Speechify.ErrorCode Code { get; set; }
 
         /// <summary>
-        /// Human-readable explanation of this specific occurrence.<br/>
-        /// Safe to surface in UI banners or pass to support. The<br/>
-        /// wording can change between releases; clients should<br/>
-        /// match on `code`, not on the message string.
+        /// What went wrong, for people to read. The words can change, so let your code<br/>
+        /// check `code`.<br/>
+        /// Example: Agent 'agent_01arz3ndektsv4rrffq69g5fav' does not exist or is not accessible to this workspace.
         /// </summary>
+        /// <example>Agent 'agent_01arz3ndektsv4rrffq69g5fav' does not exist or is not accessible to this workspace.</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("message")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Message { get; set; }
 
         /// <summary>
-        /// Per-field validation errors as `path -&gt; message`. Only<br/>
-        /// present on 400 responses caused by request validation<br/>
-        /// (typically code=`validation_failed`). Keys are field<br/>
-        /// paths in dotted/bracket notation; values are short<br/>
-        /// human explanations safe to inline-surface next to the<br/>
-        /// offending form field.
+        /// What is wrong with each field, by its path. Only on a 400 for a field, mostly<br/>
+        /// with `validation_failed`.<br/>
+        /// Example: {"tools[0].config.url":"must be a valid URL","tools[0].config.method":"must be POST or GET"}
         /// </summary>
+        /// <example>{"tools[0].config.url":"must be a valid URL","tools[0].config.method":"must be POST or GET"}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("fields")]
         public global::System.Collections.Generic.Dictionary<string, string>? Fields { get; set; }
 
         /// <summary>
-        /// Structured, endpoint-specific context beyond the flat<br/>
-        /// `fields` map. Present only on the few errors that carry<br/>
-        /// it (e.g. the `used_by` referrer list on a credential<br/>
-        /// delete-conflict); its shape depends on the error `code`.<br/>
-        /// Clients that don't recognise a `details` shape can ignore<br/>
-        /// it - the `code` + `message` contract is unchanged.
+        /// More about the problem, on the few errors that have more to say. What is in it<br/>
+        /// depends on the `code`. You can ignore what you do not know.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("details")]
         public object? Details { get; set; }
 
         /// <summary>
-        /// Link to the documentation that resolves this class of<br/>
-        /// error, when a stable page exists. Rate and concurrency<br/>
-        /// 429s link the API limits reference, which lists each<br/>
-        /// plan's limits and how to raise them.
+        /// A page that helps with this error, when there is one.<br/>
+        /// Example: https://docs.speechify.ai/docs/api-limits
         /// </summary>
+        /// <example>https://docs.speechify.ai/docs/api-limits</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("docs_url")]
         public string? DocsUrl { get; set; }
 
@@ -77,35 +72,26 @@ namespace Speechify
         /// typed exception class. Status-code semantics:<br/>
         /// 4xx codes describe caller-fixable issues; 5xx codes describe<br/>
         /// server-side failures and are safe to retry with backoff for<br/>
-        /// idempotent requests.
+        /// idempotent requests.<br/>
+        /// Example: caller_not_found
         /// </param>
         /// <param name="message">
-        /// Human-readable explanation of this specific occurrence.<br/>
-        /// Safe to surface in UI banners or pass to support. The<br/>
-        /// wording can change between releases; clients should<br/>
-        /// match on `code`, not on the message string.
+        /// What went wrong, for people to read. The words can change, so let your code<br/>
+        /// check `code`.<br/>
+        /// Example: Agent 'agent_01arz3ndektsv4rrffq69g5fav' does not exist or is not accessible to this workspace.
         /// </param>
         /// <param name="fields">
-        /// Per-field validation errors as `path -&gt; message`. Only<br/>
-        /// present on 400 responses caused by request validation<br/>
-        /// (typically code=`validation_failed`). Keys are field<br/>
-        /// paths in dotted/bracket notation; values are short<br/>
-        /// human explanations safe to inline-surface next to the<br/>
-        /// offending form field.
+        /// What is wrong with each field, by its path. Only on a 400 for a field, mostly<br/>
+        /// with `validation_failed`.<br/>
+        /// Example: {"tools[0].config.url":"must be a valid URL","tools[0].config.method":"must be POST or GET"}
         /// </param>
         /// <param name="details">
-        /// Structured, endpoint-specific context beyond the flat<br/>
-        /// `fields` map. Present only on the few errors that carry<br/>
-        /// it (e.g. the `used_by` referrer list on a credential<br/>
-        /// delete-conflict); its shape depends on the error `code`.<br/>
-        /// Clients that don't recognise a `details` shape can ignore<br/>
-        /// it - the `code` + `message` contract is unchanged.
+        /// More about the problem, on the few errors that have more to say. What is in it<br/>
+        /// depends on the `code`. You can ignore what you do not know.
         /// </param>
         /// <param name="docsUrl">
-        /// Link to the documentation that resolves this class of<br/>
-        /// error, when a stable page exists. Rate and concurrency<br/>
-        /// 429s link the API limits reference, which lists each<br/>
-        /// plan's limits and how to raise them.
+        /// A page that helps with this error, when there is one.<br/>
+        /// Example: https://docs.speechify.ai/docs/api-limits
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

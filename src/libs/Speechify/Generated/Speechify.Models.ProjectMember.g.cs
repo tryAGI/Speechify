@@ -4,13 +4,16 @@
 namespace Speechify
 {
     /// <summary>
-    /// One project grant - a workspace member who may reach this project.
+    /// A member who can reach this project.<br/>
+    /// Example: {"user_id":"user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk","created_at":"2026-08-24T18:03:11Z","granted_by":"user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk"}
     /// </summary>
     public sealed partial class ProjectMember
     {
         /// <summary>
-        /// The member's prefixed user id, joinable to the workspace members list.
+        /// The id of the member.<br/>
+        /// Example: user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk
         /// </summary>
+        /// <example>user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("user_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string UserId { get; set; }
@@ -23,8 +26,10 @@ namespace Speechify
         public required global::System.DateTime CreatedAt { get; set; }
 
         /// <summary>
-        /// The prefixed user id of whoever made the grant. Attribution only.
+        /// Who gave them access.<br/>
+        /// Example: user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk
         /// </summary>
+        /// <example>user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("granted_by")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string GrantedBy { get; set; }
@@ -39,11 +44,13 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="ProjectMember" /> class.
         /// </summary>
         /// <param name="userId">
-        /// The member's prefixed user id, joinable to the workspace members list.
+        /// The id of the member.<br/>
+        /// Example: user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk
         /// </param>
         /// <param name="createdAt"></param>
         /// <param name="grantedBy">
-        /// The prefixed user id of whoever made the grant. Attribution only.
+        /// Who gave them access.<br/>
+        /// Example: user_kb3fim3yjnyto3kxli4g4ysdmyzgiuttjrudswlkgbawk
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

@@ -9,9 +9,10 @@ namespace Speechify
     public sealed partial class CreateProjectRequest
     {
         /// <summary>
-        /// Project name; unique per workspace (case-insensitive),<br/>
-        /// surrounding whitespace is trimmed.
+        /// A name that no other project in the workspace has, whatever its capitals.<br/>
+        /// Example: Production
         /// </summary>
+        /// <example>Production</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Name { get; set; }
@@ -26,8 +27,8 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="CreateProjectRequest" /> class.
         /// </summary>
         /// <param name="name">
-        /// Project name; unique per workspace (case-insensitive),<br/>
-        /// surrounding whitespace is trimmed.
+        /// A name that no other project in the workspace has, whatever its capitals.<br/>
+        /// Example: Production
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

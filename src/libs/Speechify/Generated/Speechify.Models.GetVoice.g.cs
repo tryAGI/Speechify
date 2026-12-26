@@ -4,7 +4,7 @@
 namespace Speechify
 {
     /// <summary>
-    ///
+    /// Example: {"avatar_image":"example","display_name":"Example name","gender":"male","locale":"en-US","id":"scott","models":[{"languages":[],"name":"simba-3.0"}],"preview_audio":"example","tags":["example"],"type":"shared"}
     /// </summary>
     public sealed partial class GetVoice
     {
@@ -57,15 +57,31 @@ namespace Speechify
         public string? PreviewAudio { get; set; }
 
         /// <summary>
-        /// The workspace project this cloned voice is filed under, set when<br/>
-        /// a project-pinned key created it. Returned wherever a cloned voice<br/>
-        /// is: the list, a single-voice read, and the create response.<br/>
-        /// Omitted for a shared-catalog voice and for a cloned voice no<br/>
-        /// project filed, which is shared with the whole workspace and<br/>
-        /// listed for every member of it.
+        /// The project this clone is in, set when a project's key made it. Absent for a<br/>
+        /// voice of our catalog, and for a clone the whole workspace shares.<br/>
+        /// Example: proj_01kwxwcbyb6wk952swa0432cf1
         /// </summary>
+        /// <example>proj_01kwxwcbyb6wk952swa0432cf1</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("project_id")]
         public string? ProjectId { get; set; }
+
+        /// <summary>
+        /// Whether your workspace can delete this voice and download its sample here.<br/>
+        /// `true` for your workspace's own clones. `false` for our catalog, and for a clone<br/>
+        /// that belongs to a member's personal account.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("can_manage")]
+        public bool? CanManage { get; set; }
+
+        /// <summary>
+        /// The voice's place among our picks for its `locale`: `1` is the one we recommend<br/>
+        /// first. Absent for any other voice, and for clones. A voice sounds best in its<br/>
+        /// own language, so filter by `locale` and take the lowest number.<br/>
+        /// Example: 1
+        /// </summary>
+        /// <example>1</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("staff_pick_rank")]
+        public int? StaffPickRank { get; set; }
 
         /// <summary>
         ///
@@ -99,12 +115,20 @@ namespace Speechify
         /// <param name="avatarImage"></param>
         /// <param name="previewAudio"></param>
         /// <param name="projectId">
-        /// The workspace project this cloned voice is filed under, set when<br/>
-        /// a project-pinned key created it. Returned wherever a cloned voice<br/>
-        /// is: the list, a single-voice read, and the create response.<br/>
-        /// Omitted for a shared-catalog voice and for a cloned voice no<br/>
-        /// project filed, which is shared with the whole workspace and<br/>
-        /// listed for every member of it.
+        /// The project this clone is in, set when a project's key made it. Absent for a<br/>
+        /// voice of our catalog, and for a clone the whole workspace shares.<br/>
+        /// Example: proj_01kwxwcbyb6wk952swa0432cf1
+        /// </param>
+        /// <param name="canManage">
+        /// Whether your workspace can delete this voice and download its sample here.<br/>
+        /// `true` for your workspace's own clones. `false` for our catalog, and for a clone<br/>
+        /// that belongs to a member's personal account.
+        /// </param>
+        /// <param name="staffPickRank">
+        /// The voice's place among our picks for its `locale`: `1` is the one we recommend<br/>
+        /// first. Absent for any other voice, and for clones. A voice sounds best in its<br/>
+        /// own language, so filter by `locale` and take the lowest number.<br/>
+        /// Example: 1
         /// </param>
         /// <param name="tags"></param>
 #if NET7_0_OR_GREATER
@@ -120,6 +144,8 @@ namespace Speechify
             string? avatarImage,
             string? previewAudio,
             string? projectId,
+            bool? canManage,
+            int? staffPickRank,
             global::System.Collections.Generic.IList<string>? tags)
         {
             this.AvatarImage = avatarImage;
@@ -130,6 +156,8 @@ namespace Speechify
             this.Models = models ?? throw new global::System.ArgumentNullException(nameof(models));
             this.PreviewAudio = previewAudio;
             this.ProjectId = projectId;
+            this.CanManage = canManage;
+            this.StaffPickRank = staffPickRank;
             this.Tags = tags;
             this.Type = type;
         }

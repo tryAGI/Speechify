@@ -2,7 +2,7 @@
 
 namespace Speechify
 {
-    public sealed partial class ProjectMembersResponse
+    public readonly partial struct ProjectMembersResponse
     {
         /// <summary>
         /// Serializes the current instance to a JSON string using the provided JsonSerializerContext.
@@ -54,7 +54,7 @@ namespace Speechify
             return global::System.Text.Json.JsonSerializer.Deserialize(
                 json,
                 typeof(global::Speechify.ProjectMembersResponse),
-                jsonSerializerContext) as global::Speechify.ProjectMembersResponse;
+                jsonSerializerContext) as global::Speechify.ProjectMembersResponse?;
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Speechify
             return (await global::System.Text.Json.JsonSerializer.DeserializeAsync(
                 jsonStream,
                 typeof(global::Speechify.ProjectMembersResponse),
-                jsonSerializerContext).ConfigureAwait(false)) as global::Speechify.ProjectMembersResponse;
+                jsonSerializerContext).ConfigureAwait(false)) as global::Speechify.ProjectMembersResponse?;
         }
 
         /// <summary>

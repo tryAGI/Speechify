@@ -4,9 +4,7 @@
 namespace Speechify
 {
     /// <summary>
-    /// Lifecycle of a post-call webhook delivery row. The sender<br/>
-    /// updates the same row across retries so the UI always sees the<br/>
-    /// latest outcome.
+    /// How the delivery went. It changes when we try again.
     /// </summary>
     public enum WebhookDeliveryStatus
     {

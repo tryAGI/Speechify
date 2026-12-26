@@ -4,27 +4,29 @@
 namespace Speechify
 {
     /// <summary>
-    /// Partial update; omitted fields are left unchanged.
+    /// Partial update; omitted fields are left unchanged.<br/>
+    /// Example: {"url":"https://example.com/webhook","enabled_events":["example"],"description":"Example description.","disabled":false}
     /// </summary>
     public sealed partial class UpdateWebhookEndpointRequest
     {
         /// <summary>
         /// HTTPS destination for event deliveries. Must be a publicly<br/>
         /// reachable host: loopback, private, link-local, and cloud-metadata<br/>
-        /// addresses (and reserved hostnames like `localhost`) are rejected.
+        /// addresses (and reserved hostnames like `localhost`) are rejected.<br/>
+        /// Example: https://example.com/speechify/webhooks
         /// </summary>
+        /// <example>https://example.com/speechify/webhooks</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("url")]
         public string? Url { get; set; }
 
         /// <summary>
-        /// Re-scope the endpoint: a `proj_...` id narrows it to that<br/>
-        /// project's events, an explicit null makes it workspace-wide<br/>
-        /// (every project's events), omitted leaves it unchanged. The<br/>
-        /// signing secret and delivery history are untouched, so<br/>
-        /// re-scoping never requires redeploying your receiver. An<br/>
-        /// unknown id returns 404 project_not_found. A project-pinned API<br/>
-        /// key may only scope an endpoint to its own project.
+        /// Moves the endpoint to one project's events, or with `null` to every project's.<br/>
+        /// Its secret and history stay, so your server needs no change. An unknown id<br/>
+        /// returns `404 project_not_found`. A project's key can only choose its own<br/>
+        /// project.<br/>
+        /// Example: proj_01arz3ndektsv4rrffq69g5fav
         /// </summary>
+        /// <example>proj_01arz3ndektsv4rrffq69g5fav</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("project_id")]
         public string? ProjectId { get; set; }
 
@@ -35,17 +37,16 @@ namespace Speechify
         public global::System.Collections.Generic.IList<string>? EnabledEvents { get; set; }
 
         /// <summary>
-        /// Payload-shaping keys (see `WebhookEndpoint.include`). Send `[]` to<br/>
-        /// clear back to the lean default.
+        /// Extra data to add to each event. `[]` removes it all.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("include")]
         public global::System.Collections.Generic.IList<string>? Include { get; set; }
 
         /// <summary>
-        /// Opt the endpoint into a different (typically newer) payload shape<br/>
-        /// (`YYYY-MM-DD`, see `WebhookEndpoint.api_version`). Omit to leave it<br/>
-        /// unchanged. An unknown version is rejected.
+        /// The API version to write events in, as `YYYY-MM-DD`.<br/>
+        /// Example: 2026-06-28
         /// </summary>
+        /// <example>2026-06-28</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("api_version")]
         public global::System.DateTime? ApiVersion { get; set; }
 
@@ -73,26 +74,23 @@ namespace Speechify
         /// <param name="url">
         /// HTTPS destination for event deliveries. Must be a publicly<br/>
         /// reachable host: loopback, private, link-local, and cloud-metadata<br/>
-        /// addresses (and reserved hostnames like `localhost`) are rejected.
+        /// addresses (and reserved hostnames like `localhost`) are rejected.<br/>
+        /// Example: https://example.com/speechify/webhooks
         /// </param>
         /// <param name="projectId">
-        /// Re-scope the endpoint: a `proj_...` id narrows it to that<br/>
-        /// project's events, an explicit null makes it workspace-wide<br/>
-        /// (every project's events), omitted leaves it unchanged. The<br/>
-        /// signing secret and delivery history are untouched, so<br/>
-        /// re-scoping never requires redeploying your receiver. An<br/>
-        /// unknown id returns 404 project_not_found. A project-pinned API<br/>
-        /// key may only scope an endpoint to its own project.
+        /// Moves the endpoint to one project's events, or with `null` to every project's.<br/>
+        /// Its secret and history stay, so your server needs no change. An unknown id<br/>
+        /// returns `404 project_not_found`. A project's key can only choose its own<br/>
+        /// project.<br/>
+        /// Example: proj_01arz3ndektsv4rrffq69g5fav
         /// </param>
         /// <param name="enabledEvents"></param>
         /// <param name="include">
-        /// Payload-shaping keys (see `WebhookEndpoint.include`). Send `[]` to<br/>
-        /// clear back to the lean default.
+        /// Extra data to add to each event. `[]` removes it all.
         /// </param>
         /// <param name="apiVersion">
-        /// Opt the endpoint into a different (typically newer) payload shape<br/>
-        /// (`YYYY-MM-DD`, see `WebhookEndpoint.api_version`). Omit to leave it<br/>
-        /// unchanged. An unknown version is rejected.
+        /// The API version to write events in, as `YYYY-MM-DD`.<br/>
+        /// Example: 2026-06-28
         /// </param>
         /// <param name="description"></param>
         /// <param name="disabled"></param>

@@ -14,23 +14,44 @@ namespace Speechify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<object>), TypeInfoPropertyName = "SystemCollectionsGeneric_ObjectList")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(long))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorCode), TypeInfoPropertyName = "ErrorCode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorDetail))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(double))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.Error))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorDetail))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorCode), TypeInfoPropertyName = "ErrorCode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.BillingEntitlementsMaxLlmModelClass), TypeInfoPropertyName = "BillingEntitlementsMaxLlmModelClass2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.BillingEntitlements))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.PaginationMeta))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.EntitlementsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Speechify.BillingEntitlements>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.BillingEntitlements))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceBalance))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.AutoRechargeStatusResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceBalanceMonthlyBudgetStatus), TypeInfoPropertyName = "WorkspaceBalanceMonthlyBudgetStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageReport), TypeInfoPropertyName = "WorkspaceUsageReport2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageReportVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageReportVariant2GroupBy), TypeInfoPropertyName = "WorkspaceUsageReportVariant2GroupBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Speechify.WorkspaceUsageGroup>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageGroup))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageGroupProduct), TypeInfoPropertyName = "WorkspaceUsageGroupProduct2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageGroupUnit), TypeInfoPropertyName = "WorkspaceUsageGroupUnit2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetWorkspaceUsageReportGroupBy), TypeInfoPropertyName = "GetWorkspaceUsageReportGroupBy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(long?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(double?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorCode?), TypeInfoPropertyName = "NullableErrorCode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.BillingEntitlementsMaxLlmModelClass?), TypeInfoPropertyName = "NullableBillingEntitlementsMaxLlmModelClass2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceBalanceMonthlyBudgetStatus?), TypeInfoPropertyName = "NullableWorkspaceBalanceMonthlyBudgetStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageReport?), TypeInfoPropertyName = "NullableWorkspaceUsageReport2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageReportVariant2GroupBy?), TypeInfoPropertyName = "NullableWorkspaceUsageReportVariant2GroupBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageGroupProduct?), TypeInfoPropertyName = "NullableWorkspaceUsageGroupProduct2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.WorkspaceUsageGroupUnit?), TypeInfoPropertyName = "NullableWorkspaceUsageGroupUnit2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetWorkspaceUsageReportGroupBy?), TypeInfoPropertyName = "NullableGetWorkspaceUsageReportGroupBy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Speechify.WorkspaceUsageGroup>))]
     internal sealed partial class WorkspacesSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -78,6 +99,7 @@ namespace Speechify
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
         public static void AddConverters(global::System.Text.Json.JsonSerializerOptions options)
         {
+            options.Converters.Add(new global::Speechify.JsonConverters.WorkspaceUsageReportJsonConverter());
             options.Converters.Add(new global::Speechify.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
@@ -104,9 +126,25 @@ namespace Speechify
 
                     || typeToConvert == typeof(global::Speechify.ErrorCode?)
 
-                    || typeToConvert == typeof(global::Speechify.BillingEntitlementsMaxLlmModelClass)
+                    || typeToConvert == typeof(global::Speechify.WorkspaceBalanceMonthlyBudgetStatus)
 
-                    || typeToConvert == typeof(global::Speechify.BillingEntitlementsMaxLlmModelClass?);
+                    || typeToConvert == typeof(global::Speechify.WorkspaceBalanceMonthlyBudgetStatus?)
+
+                    || typeToConvert == typeof(global::Speechify.WorkspaceUsageReportVariant2GroupBy)
+
+                    || typeToConvert == typeof(global::Speechify.WorkspaceUsageReportVariant2GroupBy?)
+
+                    || typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupProduct)
+
+                    || typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupProduct?)
+
+                    || typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupUnit)
+
+                    || typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupUnit?)
+
+                    || typeToConvert == typeof(global::Speechify.GetWorkspaceUsageReportGroupBy)
+
+                    || typeToConvert == typeof(global::Speechify.GetWorkspaceUsageReportGroupBy?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -123,14 +161,54 @@ namespace Speechify
                     return new global::Speechify.JsonConverters.ErrorCodeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Speechify.BillingEntitlementsMaxLlmModelClass))
+                if (typeToConvert == typeof(global::Speechify.WorkspaceBalanceMonthlyBudgetStatus))
                 {
-                    return new global::Speechify.JsonConverters.BillingEntitlementsMaxLlmModelClassJsonConverter();
+                    return new global::Speechify.JsonConverters.WorkspaceBalanceMonthlyBudgetStatusJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Speechify.BillingEntitlementsMaxLlmModelClass?))
+                if (typeToConvert == typeof(global::Speechify.WorkspaceBalanceMonthlyBudgetStatus?))
                 {
-                    return new global::Speechify.JsonConverters.BillingEntitlementsMaxLlmModelClassNullableJsonConverter();
+                    return new global::Speechify.JsonConverters.WorkspaceBalanceMonthlyBudgetStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.WorkspaceUsageReportVariant2GroupBy))
+                {
+                    return new global::Speechify.JsonConverters.WorkspaceUsageReportVariant2GroupByJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.WorkspaceUsageReportVariant2GroupBy?))
+                {
+                    return new global::Speechify.JsonConverters.WorkspaceUsageReportVariant2GroupByNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupProduct))
+                {
+                    return new global::Speechify.JsonConverters.WorkspaceUsageGroupProductJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupProduct?))
+                {
+                    return new global::Speechify.JsonConverters.WorkspaceUsageGroupProductNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupUnit))
+                {
+                    return new global::Speechify.JsonConverters.WorkspaceUsageGroupUnitJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.WorkspaceUsageGroupUnit?))
+                {
+                    return new global::Speechify.JsonConverters.WorkspaceUsageGroupUnitNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.GetWorkspaceUsageReportGroupBy))
+                {
+                    return new global::Speechify.JsonConverters.GetWorkspaceUsageReportGroupByJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.GetWorkspaceUsageReportGroupBy?))
+                {
+                    return new global::Speechify.JsonConverters.GetWorkspaceUsageReportGroupByNullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }
