@@ -4,16 +4,13 @@
 namespace Speechify
 {
     /// <summary>
-    /// Synthesize speech from text (TTS) and future audio capability<br/>
-    /// verbs (transcription, multi-speaker, dubbing). Capability verbs<br/>
-    /// are stateless: input in, audio out, no entity persists.<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>
     public sealed partial class AudioClient : global::Speechify.IAudioClient, global::System.IDisposable
     {
         /// <summary>
-        /// https://api.speechify.ai
+        ///
         /// </summary>
         public const string DefaultBaseUrl = "https://api.speechify.ai/";
 
@@ -48,7 +45,7 @@ namespace Speechify
         /// </summary>
         public global::System.Text.Json.Serialization.JsonSerializerContext JsonSerializerContext
         {
-            get => JsonSerializerContextProvider?.Value ?? global::Speechify.AudioSourceGenerationContext.Default;
+            get => JsonSerializerContextProvider?.Value ?? global::Speechify.SourceGenerationContext.Default;
             set => JsonSerializerContextProvider = new(() => value);
         }
 

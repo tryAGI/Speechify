@@ -16,11 +16,8 @@ namespace Speechify
         public required global::System.Collections.Generic.IList<global::Speechify.GetVoiceLanguage> Languages { get; set; }
 
         /// <summary>
-        /// A model this voice can be synthesized with. The set is filtered to<br/>
-        /// what YOUR workspace's API version can select, so a voice never<br/>
-        /// advertises a model your own synthesis request would reject. The<br/>
-        /// legacy `simba-english` / `simba-multilingual` values appear only for<br/>
-        /// a workspace pinned before API version `2026-09-21`.
+        /// A model this voice works with. Only models that your workspace can use are<br/>
+        /// listed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Speechify.JsonConverters.GetVoicesModelNameJsonConverter))]
@@ -38,11 +35,8 @@ namespace Speechify
         /// </summary>
         /// <param name="languages"></param>
         /// <param name="name">
-        /// A model this voice can be synthesized with. The set is filtered to<br/>
-        /// what YOUR workspace's API version can select, so a voice never<br/>
-        /// advertises a model your own synthesis request would reject. The<br/>
-        /// legacy `simba-english` / `simba-multilingual` values appear only for<br/>
-        /// a workspace pinned before API version `2026-09-21`.
+        /// A model this voice works with. Only models that your workspace can use are<br/>
+        /// listed.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

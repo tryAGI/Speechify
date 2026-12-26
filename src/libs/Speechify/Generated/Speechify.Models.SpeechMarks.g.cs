@@ -4,12 +4,12 @@
 namespace Speechify
 {
     /// <summary>
-    /// It is used to annotate the audio data with metadata about the synthesis process, like word timing or phoneme details.
+    /// When each word is spoken, for highlighting text or captions.
     /// </summary>
     public sealed partial class SpeechMarks
     {
         /// <summary>
-        /// Array of NestedChunk, each providing detailed segment information within the synthesized speech.
+        /// One entry for each word.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chunks")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -66,7 +66,7 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="SpeechMarks" /> class.
         /// </summary>
         /// <param name="chunks">
-        /// Array of NestedChunk, each providing detailed segment information within the synthesized speech.
+        /// One entry for each word.
         /// </param>
         /// <param name="end"></param>
         /// <param name="endTime"></param>

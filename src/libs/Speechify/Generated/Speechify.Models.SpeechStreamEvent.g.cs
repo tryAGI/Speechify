@@ -5,9 +5,7 @@
 namespace Speechify
 {
     /// <summary>
-    /// One event on the POST /v1/audio/stream/with-timestamps stream. The<br/>
-    /// `type` field discriminates the variants and mirrors the SSE `event:`<br/>
-    /// name, so an event is identifiable from its `data:` payload alone.
+    /// One event of the stream. `type` says which one.
     /// </summary>
     public readonly partial struct SpeechStreamEvent : global::System.IEquatable<SpeechStreamEvent>
     {
@@ -17,17 +15,15 @@ namespace Speechify
         public global::Speechify.SpeechStreamEventDiscriminatorType? Type { get; }
 
         /// <summary>
-        /// A run of synthesized audio, the speech marks that became final with it,<br/>
-        /// or both - a chunk may carry only one of the two, and the last chunk of<br/>
-        /// a stream is often marks-only. Mark times are absolute milliseconds from<br/>
-        /// the start of the synthesis: concatenate the audio chunks into one<br/>
-        /// stream and apply the marks against that single timeline. Which chunk a<br/>
-        /// mark arrives on is a delivery detail and carries no meaning.
+        /// A piece of the audio, word timings, or both. The last one often has timings only.<br/>
+        /// Times are milliseconds from the start of the whole speech, so join the audio pieces<br/>
+        /// into one and use the times on that.<br/>
+        /// Example: {"type":"speech.chunk","audio":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYxLjcuMTAw...","speech_marks":[{"type":"word","value":"Hello","start":0,"end":5,"start_time":0,"end_time":320}]}
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Speechify.SpeechStreamEventVariant1? SpeechChunk { get; init; }
+        public global::Speechify.SpeechChunkEvent? SpeechChunk { get; init; }
 #else
-        public global::Speechify.SpeechStreamEventVariant1? SpeechChunk { get; }
+        public global::Speechify.SpeechChunkEvent? SpeechChunk { get; }
 #endif
 
         /// <summary>
@@ -45,7 +41,7 @@ namespace Speechify
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Speechify.SpeechStreamEventVariant1? value)
+            out global::Speechify.SpeechChunkEvent? value)
         {
             value = SpeechChunk;
             return IsSpeechChunk;
@@ -54,18 +50,18 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
-        public global::Speechify.SpeechStreamEventVariant1 PickSpeechChunk() => SpeechChunk is { } value
+        public global::Speechify.SpeechChunkEvent PickSpeechChunk() => SpeechChunk is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'SpeechChunk' but the value was {ToString()}.");
 
         /// <summary>
-        /// Terminal event: the synthesis completed and no further events follow.<br/>
-        /// There is no `[DONE]` sentinel.
+        /// The speech is complete, and nothing more follows. There is no `[DONE]`.<br/>
+        /// Example: {"type":"speech.done","billable_characters_count":11,"audio_duration_ms":1400}
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Speechify.SpeechStreamEventVariant2? SpeechDone { get; init; }
+        public global::Speechify.SpeechDoneEvent? SpeechDone { get; init; }
 #else
-        public global::Speechify.SpeechStreamEventVariant2? SpeechDone { get; }
+        public global::Speechify.SpeechDoneEvent? SpeechDone { get; }
 #endif
 
         /// <summary>
@@ -83,7 +79,7 @@ namespace Speechify
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Speechify.SpeechStreamEventVariant2? value)
+            out global::Speechify.SpeechDoneEvent? value)
         {
             value = SpeechDone;
             return IsSpeechDone;
@@ -92,20 +88,20 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
-        public global::Speechify.SpeechStreamEventVariant2 PickSpeechDone() => SpeechDone is { } value
+        public global::Speechify.SpeechDoneEvent PickSpeechDone() => SpeechDone is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'SpeechDone' but the value was {ToString()}.");
 
         /// <summary>
-        /// Terminal event carrying the standard error envelope, emitted when a<br/>
-        /// failure happens after the stream has started and the status code is<br/>
-        /// already committed: an upstream fault (`upstream_failure`) or a content<br/>
-        /// policy refusal (`content_policy_violation`).
+        /// Something failed after the start, so the status code was already sent:<br/>
+        /// `upstream_failure`, or `content_policy_violation` when our content policy refused<br/>
+        /// the text. Nothing more follows.<br/>
+        /// Example: {"type":"speech.error","error":{"code":"upstream_failure","message":"synthesis failed mid-stream"},"request_id":"7f3a2c1b4d5e6f7a"}
         /// </summary>
 #if NET6_0_OR_GREATER
-        public global::Speechify.SpeechStreamEventVariant3? SpeechError { get; init; }
+        public global::Speechify.SpeechErrorEvent? SpeechError { get; init; }
 #else
-        public global::Speechify.SpeechStreamEventVariant3? SpeechError { get; }
+        public global::Speechify.SpeechErrorEvent? SpeechError { get; }
 #endif
 
         /// <summary>
@@ -123,7 +119,7 @@ namespace Speechify
 #if NET6_0_OR_GREATER
             [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
 #endif
-            out global::Speechify.SpeechStreamEventVariant3? value)
+            out global::Speechify.SpeechErrorEvent? value)
         {
             value = SpeechError;
             return IsSpeechError;
@@ -132,23 +128,23 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
-        public global::Speechify.SpeechStreamEventVariant3 PickSpeechError() => SpeechError is { } value
+        public global::Speechify.SpeechErrorEvent PickSpeechError() => SpeechError is { } value
             ? value
             : throw new global::System.InvalidOperationException($"Expected union variant 'SpeechError' but the value was {ToString()}.");
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator SpeechStreamEvent(global::Speechify.SpeechStreamEventVariant1 value) => new SpeechStreamEvent((global::Speechify.SpeechStreamEventVariant1?)value);
+        public static implicit operator SpeechStreamEvent(global::Speechify.SpeechChunkEvent value) => new SpeechStreamEvent((global::Speechify.SpeechChunkEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Speechify.SpeechStreamEventVariant1?(SpeechStreamEvent @this) => @this.SpeechChunk;
+        public static implicit operator global::Speechify.SpeechChunkEvent?(SpeechStreamEvent @this) => @this.SpeechChunk;
 
         /// <summary>
         ///
         /// </summary>
-        public SpeechStreamEvent(global::Speechify.SpeechStreamEventVariant1? value)
+        public SpeechStreamEvent(global::Speechify.SpeechChunkEvent? value)
         {
             SpeechChunk = value;
         }
@@ -156,22 +152,22 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
-        public static SpeechStreamEvent FromSpeechChunk(global::Speechify.SpeechStreamEventVariant1? value) => new SpeechStreamEvent(value);
+        public static SpeechStreamEvent FromSpeechChunk(global::Speechify.SpeechChunkEvent? value) => new SpeechStreamEvent(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator SpeechStreamEvent(global::Speechify.SpeechStreamEventVariant2 value) => new SpeechStreamEvent((global::Speechify.SpeechStreamEventVariant2?)value);
+        public static implicit operator SpeechStreamEvent(global::Speechify.SpeechDoneEvent value) => new SpeechStreamEvent((global::Speechify.SpeechDoneEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Speechify.SpeechStreamEventVariant2?(SpeechStreamEvent @this) => @this.SpeechDone;
+        public static implicit operator global::Speechify.SpeechDoneEvent?(SpeechStreamEvent @this) => @this.SpeechDone;
 
         /// <summary>
         ///
         /// </summary>
-        public SpeechStreamEvent(global::Speechify.SpeechStreamEventVariant2? value)
+        public SpeechStreamEvent(global::Speechify.SpeechDoneEvent? value)
         {
             SpeechDone = value;
         }
@@ -179,22 +175,22 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
-        public static SpeechStreamEvent FromSpeechDone(global::Speechify.SpeechStreamEventVariant2? value) => new SpeechStreamEvent(value);
+        public static SpeechStreamEvent FromSpeechDone(global::Speechify.SpeechDoneEvent? value) => new SpeechStreamEvent(value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator SpeechStreamEvent(global::Speechify.SpeechStreamEventVariant3 value) => new SpeechStreamEvent((global::Speechify.SpeechStreamEventVariant3?)value);
+        public static implicit operator SpeechStreamEvent(global::Speechify.SpeechErrorEvent value) => new SpeechStreamEvent((global::Speechify.SpeechErrorEvent?)value);
 
         /// <summary>
         ///
         /// </summary>
-        public static implicit operator global::Speechify.SpeechStreamEventVariant3?(SpeechStreamEvent @this) => @this.SpeechError;
+        public static implicit operator global::Speechify.SpeechErrorEvent?(SpeechStreamEvent @this) => @this.SpeechError;
 
         /// <summary>
         ///
         /// </summary>
-        public SpeechStreamEvent(global::Speechify.SpeechStreamEventVariant3? value)
+        public SpeechStreamEvent(global::Speechify.SpeechErrorEvent? value)
         {
             SpeechError = value;
         }
@@ -202,16 +198,16 @@ namespace Speechify
         /// <summary>
         ///
         /// </summary>
-        public static SpeechStreamEvent FromSpeechError(global::Speechify.SpeechStreamEventVariant3? value) => new SpeechStreamEvent(value);
+        public static SpeechStreamEvent FromSpeechError(global::Speechify.SpeechErrorEvent? value) => new SpeechStreamEvent(value);
 
         /// <summary>
         ///
         /// </summary>
         public SpeechStreamEvent(
             global::Speechify.SpeechStreamEventDiscriminatorType? type,
-            global::Speechify.SpeechStreamEventVariant1? speechChunk,
-            global::Speechify.SpeechStreamEventVariant2? speechDone,
-            global::Speechify.SpeechStreamEventVariant3? speechError
+            global::Speechify.SpeechChunkEvent? speechChunk,
+            global::Speechify.SpeechDoneEvent? speechDone,
+            global::Speechify.SpeechErrorEvent? speechError
             )
         {
             Type = type;
@@ -251,9 +247,9 @@ namespace Speechify
         ///
         /// </summary>
         public TResult? Match<TResult>(
-            global::System.Func<global::Speechify.SpeechStreamEventVariant1, TResult>? speechChunk = null,
-            global::System.Func<global::Speechify.SpeechStreamEventVariant2, TResult>? speechDone = null,
-            global::System.Func<global::Speechify.SpeechStreamEventVariant3, TResult>? speechError = null,
+            global::System.Func<global::Speechify.SpeechChunkEvent, TResult>? speechChunk = null,
+            global::System.Func<global::Speechify.SpeechDoneEvent, TResult>? speechDone = null,
+            global::System.Func<global::Speechify.SpeechErrorEvent, TResult>? speechError = null,
             bool validate = true)
         {
             if (validate)
@@ -281,11 +277,11 @@ namespace Speechify
         ///
         /// </summary>
         public void Match(
-            global::System.Action<global::Speechify.SpeechStreamEventVariant1>? speechChunk = null,
+            global::System.Action<global::Speechify.SpeechChunkEvent>? speechChunk = null,
 
-            global::System.Action<global::Speechify.SpeechStreamEventVariant2>? speechDone = null,
+            global::System.Action<global::Speechify.SpeechDoneEvent>? speechDone = null,
 
-            global::System.Action<global::Speechify.SpeechStreamEventVariant3>? speechError = null,
+            global::System.Action<global::Speechify.SpeechErrorEvent>? speechError = null,
             bool validate = true)
         {
             if (validate)
@@ -311,9 +307,9 @@ namespace Speechify
         ///
         /// </summary>
         public void Switch(
-            global::System.Action<global::Speechify.SpeechStreamEventVariant1>? speechChunk = null,
-            global::System.Action<global::Speechify.SpeechStreamEventVariant2>? speechDone = null,
-            global::System.Action<global::Speechify.SpeechStreamEventVariant3>? speechError = null,
+            global::System.Action<global::Speechify.SpeechChunkEvent>? speechChunk = null,
+            global::System.Action<global::Speechify.SpeechDoneEvent>? speechDone = null,
+            global::System.Action<global::Speechify.SpeechErrorEvent>? speechError = null,
             bool validate = true)
         {
             if (validate)
@@ -343,11 +339,11 @@ namespace Speechify
             var fields = new object?[]
             {
                 SpeechChunk,
-                typeof(global::Speechify.SpeechStreamEventVariant1),
+                typeof(global::Speechify.SpeechChunkEvent),
                 SpeechDone,
-                typeof(global::Speechify.SpeechStreamEventVariant2),
+                typeof(global::Speechify.SpeechDoneEvent),
                 SpeechError,
-                typeof(global::Speechify.SpeechStreamEventVariant3),
+                typeof(global::Speechify.SpeechErrorEvent),
             };
             const int offset = unchecked((int)2166136261);
             const int prime = 16777619;
@@ -364,9 +360,9 @@ namespace Speechify
         public bool Equals(SpeechStreamEvent other)
         {
             return
-                global::System.Collections.Generic.EqualityComparer<global::Speechify.SpeechStreamEventVariant1?>.Default.Equals(SpeechChunk, other.SpeechChunk) &&
-                global::System.Collections.Generic.EqualityComparer<global::Speechify.SpeechStreamEventVariant2?>.Default.Equals(SpeechDone, other.SpeechDone) &&
-                global::System.Collections.Generic.EqualityComparer<global::Speechify.SpeechStreamEventVariant3?>.Default.Equals(SpeechError, other.SpeechError)
+                global::System.Collections.Generic.EqualityComparer<global::Speechify.SpeechChunkEvent?>.Default.Equals(SpeechChunk, other.SpeechChunk) &&
+                global::System.Collections.Generic.EqualityComparer<global::Speechify.SpeechDoneEvent?>.Default.Equals(SpeechDone, other.SpeechDone) &&
+                global::System.Collections.Generic.EqualityComparer<global::Speechify.SpeechErrorEvent?>.Default.Equals(SpeechError, other.SpeechError)
                 ;
         }
 

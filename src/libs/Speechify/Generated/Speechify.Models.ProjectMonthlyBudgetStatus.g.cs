@@ -4,27 +4,24 @@
 namespace Speechify
 {
     /// <summary>
-    /// Where `monthly_spend` stands against `monthly_budget`, present<br/>
-    /// only when both are: `warning` from 80% of the budget, `reached`<br/>
-    /// once the spend has reached it and new billable work attributed to<br/>
-    /// the project is refused with `402 project_spend_limit_exceeded`,<br/>
-    /// `ok` below 80%. These are the thresholds the<br/>
-    /// `project.spend_budget.warning` and `project.spend_budget.reached`<br/>
-    /// webhook events fire at, so polling this field and subscribing to<br/>
-    /// the events give the same answer.
+    /// How much of `monthly_budget` is spent: `ok` below 80%, `warning` from 80%, and<br/>
+    /// `reached` when new work is refused with `402 project_spend_limit_exceeded`. The<br/>
+    /// `project.spend_budget.*` webhooks fire at the same points. Absent without a<br/>
+    /// budget.<br/>
+    /// Example: warning
     /// </summary>
     public enum ProjectMonthlyBudgetStatus
     {
         /// <summary>
-        ///
+        /// `ok` below 80%, `warning` from 80%, and
         /// </summary>
         Ok,
         /// <summary>
-        /// `warning` from 80% of the budget, `reached`
+        ///
         /// </summary>
         Reached,
         /// <summary>
-        /// `warning` from 80% of the budget, `reached`
+        /// `ok` below 80%, `warning` from 80%, and
         /// </summary>
         Warning,
     }

@@ -4,7 +4,8 @@
 namespace Speechify
 {
     /// <summary>
-    /// It details the type of segment, its start and end points in the text, and its start and end times in the synthesized speech audio.
+    /// One word: where it stands in the text, and when it starts and ends in the audio, in<br/>
+    /// milliseconds.
     /// </summary>
     public sealed partial class NestedChunk
     {

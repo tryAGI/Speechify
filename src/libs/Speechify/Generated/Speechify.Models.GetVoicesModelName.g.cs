@@ -4,11 +4,8 @@
 namespace Speechify
 {
     /// <summary>
-    /// A model this voice can be synthesized with. The set is filtered to<br/>
-    /// what YOUR workspace's API version can select, so a voice never<br/>
-    /// advertises a model your own synthesis request would reject. The<br/>
-    /// legacy `simba-english` / `simba-multilingual` values appear only for<br/>
-    /// a workspace pinned before API version `2026-09-21`.
+    /// A model this voice works with. Only models that your workspace can use are<br/>
+    /// listed.
     /// </summary>
     public enum GetVoicesModelName
     {
@@ -20,6 +17,10 @@ namespace Speechify
         ///
         /// </summary>
         Simba32,
+        /// <summary>
+        ///
+        /// </summary>
+        Simba35,
         /// <summary>
         ///
         /// </summary>
@@ -44,6 +45,7 @@ namespace Speechify
             {
                 GetVoicesModelName.Simba30 => "simba-3.0",
                 GetVoicesModelName.Simba32 => "simba-3.2",
+                GetVoicesModelName.Simba35 => "simba-3.5",
                 GetVoicesModelName.SimbaEnglish => "simba-english",
                 GetVoicesModelName.SimbaMultilingual => "simba-multilingual",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
@@ -58,6 +60,7 @@ namespace Speechify
             {
                 "simba-3.0" => GetVoicesModelName.Simba30,
                 "simba-3.2" => GetVoicesModelName.Simba32,
+                "simba-3.5" => GetVoicesModelName.Simba35,
                 "simba-english" => GetVoicesModelName.SimbaEnglish,
                 "simba-multilingual" => GetVoicesModelName.SimbaMultilingual,
                 _ => null,
