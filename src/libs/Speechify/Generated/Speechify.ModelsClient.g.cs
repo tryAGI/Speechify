@@ -4,16 +4,13 @@
 namespace Speechify
 {
     /// <summary>
-    /// The catalog of selectable text-to-speech models and their metadata.<br/>
-    /// Static platform reference data consumed when choosing a `model` for<br/>
-    /// synthesis.<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>
     public sealed partial class ModelsClient : global::Speechify.IModelsClient, global::System.IDisposable
     {
         /// <summary>
-        /// https://api.speechify.ai
+        ///
         /// </summary>
         public const string DefaultBaseUrl = "https://api.speechify.ai/";
 

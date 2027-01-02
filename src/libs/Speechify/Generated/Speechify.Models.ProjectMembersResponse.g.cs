@@ -1,76 +1,295 @@
+#pragma warning disable CS0618 // Type or member is obsolete
 
 #nullable enable
 
 namespace Speechify
 {
     /// <summary>
-    /// Shared pagination metadata composed into every cursor-paginated<br/>
-    /// list response via `allOf`. Ships `has_more` alongside `next_cursor`<br/>
-    /// as two equivalent end-of-pages signals (defense-in-depth).
+    ///
     /// </summary>
-    public sealed partial class ProjectMembersResponse
+    public readonly partial struct ProjectMembersResponse : global::System.IEquatable<ProjectMembersResponse>
     {
         /// <summary>
-        /// Opaque keyset cursor for the next page. Pass back as the<br/>
-        /// `cursor` request parameter. `null` when the caller has<br/>
-        /// reached the end of the list (`has_more` is also `false`<br/>
-        /// in that case).
+        /// Whether there is another page, and how to get it.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("next_cursor")]
-        public string? NextCursor { get; set; }
-
-        /// <summary>
-        /// True when more rows exist beyond this page.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("has_more")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required bool HasMore { get; set; }
+#if NET6_0_OR_GREATER
+        public global::Speechify.PaginationMeta? PaginationMeta { get; init; }
+#else
+        public global::Speechify.PaginationMeta? PaginationMeta { get; }
+#endif
 
         /// <summary>
         ///
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("members")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::Speechify.ProjectMember> Members { get; set; }
-
-        /// <summary>
-        /// Additional properties that are not explicitly defined in the schema
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonExtensionData]
-        public global::System.Collections.Generic.IDictionary<string, object> AdditionalProperties { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ProjectMembersResponse" /> class.
-        /// </summary>
-        /// <param name="hasMore">
-        /// True when more rows exist beyond this page.
-        /// </param>
-        /// <param name="members"></param>
-        /// <param name="nextCursor">
-        /// Opaque keyset cursor for the next page. Pass back as the<br/>
-        /// `cursor` request parameter. `null` when the caller has<br/>
-        /// reached the end of the list (`has_more` is also `false`<br/>
-        /// in that case).
-        /// </param>
-#if NET7_0_OR_GREATER
-        [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(PaginationMeta))]
 #endif
-        public ProjectMembersResponse(
-            bool hasMore,
-            global::System.Collections.Generic.IList<global::Speechify.ProjectMember> members,
-            string? nextCursor)
+        public bool IsPaginationMeta => PaginationMeta != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickPaginationMeta(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Speechify.PaginationMeta? value)
         {
-            this.NextCursor = nextCursor;
-            this.HasMore = hasMore;
-            this.Members = members ?? throw new global::System.ArgumentNullException(nameof(members));
+            value = PaginationMeta;
+            return IsPaginationMeta;
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProjectMembersResponse" /> class.
+        ///
         /// </summary>
-        public ProjectMembersResponse()
+        public global::Speechify.PaginationMeta PickPaginationMeta() => PaginationMeta is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'PaginationMeta' but the value was {ToString()}.");
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Speechify.ProjectMembersResponseVariant2? ProjectMembersResponseVariant2 { get; init; }
+#else
+        public global::Speechify.ProjectMembersResponseVariant2? ProjectMembersResponseVariant2 { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(ProjectMembersResponseVariant2))]
+#endif
+        public bool IsProjectMembersResponseVariant2 => ProjectMembersResponseVariant2 != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickProjectMembersResponseVariant2(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Speechify.ProjectMembersResponseVariant2? value)
         {
+            value = ProjectMembersResponseVariant2;
+            return IsProjectMembersResponseVariant2;
         }
 
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Speechify.ProjectMembersResponseVariant2 PickProjectMembersResponseVariant2() => ProjectMembersResponseVariant2 is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'ProjectMembersResponseVariant2' but the value was {ToString()}.");
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator ProjectMembersResponse(global::Speechify.PaginationMeta value) => new ProjectMembersResponse((global::Speechify.PaginationMeta?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Speechify.PaginationMeta?(ProjectMembersResponse @this) => @this.PaginationMeta;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ProjectMembersResponse(global::Speechify.PaginationMeta? value)
+        {
+            PaginationMeta = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ProjectMembersResponse FromPaginationMeta(global::Speechify.PaginationMeta? value) => new ProjectMembersResponse(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator ProjectMembersResponse(global::Speechify.ProjectMembersResponseVariant2 value) => new ProjectMembersResponse((global::Speechify.ProjectMembersResponseVariant2?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Speechify.ProjectMembersResponseVariant2?(ProjectMembersResponse @this) => @this.ProjectMembersResponseVariant2;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ProjectMembersResponse(global::Speechify.ProjectMembersResponseVariant2? value)
+        {
+            ProjectMembersResponseVariant2 = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static ProjectMembersResponse FromProjectMembersResponseVariant2(global::Speechify.ProjectMembersResponseVariant2? value) => new ProjectMembersResponse(value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ProjectMembersResponse(
+            global::Speechify.PaginationMeta? paginationMeta,
+            global::Speechify.ProjectMembersResponseVariant2? projectMembersResponseVariant2
+            )
+        {
+            PaginationMeta = paginationMeta;
+            ProjectMembersResponseVariant2 = projectMembersResponseVariant2;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public object? Object =>
+            ProjectMembersResponseVariant2 as object ??
+            PaginationMeta as object
+            ;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override string? ToString() =>
+            PaginationMeta?.ToString() ??
+            ProjectMembersResponseVariant2?.ToString()
+            ;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool Validate()
+        {
+            return IsPaginationMeta && IsProjectMembersResponseVariant2;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public TResult? Match<TResult>(
+            global::System.Func<global::Speechify.PaginationMeta, TResult>? paginationMeta = null,
+            global::System.Func<global::Speechify.ProjectMembersResponseVariant2, TResult>? projectMembersResponseVariant2 = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (PaginationMeta is { } __value0 && paginationMeta != null)
+            {
+                return paginationMeta(__value0);
+            }
+            else if (ProjectMembersResponseVariant2 is { } __value1 && projectMembersResponseVariant2 != null)
+            {
+                return projectMembersResponseVariant2(__value1);
+            }
+
+            return default(TResult);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public void Match(
+            global::System.Action<global::Speechify.PaginationMeta>? paginationMeta = null,
+
+            global::System.Action<global::Speechify.ProjectMembersResponseVariant2>? projectMembersResponseVariant2 = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (PaginationMeta is { } __value0)
+            {
+                paginationMeta?.Invoke(__value0);
+            }
+            else if (ProjectMembersResponseVariant2 is { } __value1)
+            {
+                projectMembersResponseVariant2?.Invoke(__value1);
+            }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public void Switch(
+            global::System.Action<global::Speechify.PaginationMeta>? paginationMeta = null,
+            global::System.Action<global::Speechify.ProjectMembersResponseVariant2>? projectMembersResponseVariant2 = null,
+            bool validate = true)
+        {
+            if (validate)
+            {
+                Validate();
+            }
+
+            if (PaginationMeta is { } __value0)
+            {
+                paginationMeta?.Invoke(__value0);
+            }
+            else if (ProjectMembersResponseVariant2 is { } __value1)
+            {
+                projectMembersResponseVariant2?.Invoke(__value1);
+            }
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override int GetHashCode()
+        {
+            var fields = new object?[]
+            {
+                PaginationMeta,
+                typeof(global::Speechify.PaginationMeta),
+                ProjectMembersResponseVariant2,
+                typeof(global::Speechify.ProjectMembersResponseVariant2),
+            };
+            const int offset = unchecked((int)2166136261);
+            const int prime = 16777619;
+            static int HashCodeAggregator(int hashCode, object? value) => value == null
+                ? (hashCode ^ 0) * prime
+                : (hashCode ^ value.GetHashCode()) * prime;
+
+            return global::System.Linq.Enumerable.Aggregate(fields, offset, HashCodeAggregator);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool Equals(ProjectMembersResponse other)
+        {
+            return
+                global::System.Collections.Generic.EqualityComparer<global::Speechify.PaginationMeta?>.Default.Equals(PaginationMeta, other.PaginationMeta) &&
+                global::System.Collections.Generic.EqualityComparer<global::Speechify.ProjectMembersResponseVariant2?>.Default.Equals(ProjectMembersResponseVariant2, other.ProjectMembersResponseVariant2)
+                ;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static bool operator ==(ProjectMembersResponse obj1, ProjectMembersResponse obj2)
+        {
+            return global::System.Collections.Generic.EqualityComparer<ProjectMembersResponse>.Default.Equals(obj1, obj2);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static bool operator !=(ProjectMembersResponse obj1, ProjectMembersResponse obj2)
+        {
+            return !(obj1 == obj2);
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public override bool Equals(object? obj)
+        {
+            return obj is ProjectMembersResponse o && Equals(o);
+        }
     }
 }

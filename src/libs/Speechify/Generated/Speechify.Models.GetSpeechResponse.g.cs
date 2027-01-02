@@ -4,19 +4,19 @@
 namespace Speechify
 {
     /// <summary>
-    ///
+    /// Example: {"audio_data":"example","audio_format":"wav","billable_characters_count":10,"speech_marks":{"chunks":[{}],"end":1,"end_time":1,"start":1,"start_time":1,"type":"example","value":"example"}}
     /// </summary>
     public sealed partial class GetSpeechResponse
     {
         /// <summary>
-        /// Synthesized speech audio, Base64-encoded
+        /// The audio, in Base64.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("audio_data")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required byte[] AudioData { get; set; }
 
         /// <summary>
-        /// The codec of the audio data
+        /// The format of the audio.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("audio_format")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Speechify.JsonConverters.GetSpeechResponseAudioFormatJsonConverter))]
@@ -24,21 +24,24 @@ namespace Speechify
         public required global::Speechify.GetSpeechResponseAudioFormat AudioFormat { get; set; }
 
         /// <summary>
-        /// The number of billable characters processed in the request.
+        /// How many characters we billed.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("billable_characters_count")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required long BillableCharactersCount { get; set; }
 
         /// <summary>
-        /// The full `codec_sampleRate_bitrate` format the audio was encoded in, returned when the request set `output_format`. It is the requested value unless the request named a bitrate above the mp3 ceiling, in which case it reports the bitrate actually delivered.
+        /// The format you asked for with `output_format`. When you asked for more than an<br/>
+        /// mp3 can hold, it is the bitrate you got.<br/>
+        /// Example: mp3_24000_128
         /// </summary>
+        /// <example>mp3_24000_128</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("output_format")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Speechify.JsonConverters.AudioOutputFormatJsonConverter))]
         public global::Speechify.AudioOutputFormat? OutputFormat { get; set; }
 
         /// <summary>
-        /// It is used to annotate the audio data with metadata about the synthesis process, like word timing or phoneme details.
+        /// When each word is spoken, for highlighting text or captions.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("speech_marks")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -54,19 +57,21 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="GetSpeechResponse" /> class.
         /// </summary>
         /// <param name="audioData">
-        /// Synthesized speech audio, Base64-encoded
+        /// The audio, in Base64.
         /// </param>
         /// <param name="audioFormat">
-        /// The codec of the audio data
+        /// The format of the audio.
         /// </param>
         /// <param name="billableCharactersCount">
-        /// The number of billable characters processed in the request.
+        /// How many characters we billed.
         /// </param>
         /// <param name="speechMarks">
-        /// It is used to annotate the audio data with metadata about the synthesis process, like word timing or phoneme details.
+        /// When each word is spoken, for highlighting text or captions.
         /// </param>
         /// <param name="outputFormat">
-        /// The full `codec_sampleRate_bitrate` format the audio was encoded in, returned when the request set `output_format`. It is the requested value unless the request named a bitrate above the mp3 ceiling, in which case it reports the bitrate actually delivered.
+        /// The format you asked for with `output_format`. When you asked for more than an<br/>
+        /// mp3 can hold, it is the bitrate you got.<br/>
+        /// Example: mp3_24000_128
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

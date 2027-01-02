@@ -14,42 +14,49 @@ namespace Speechify
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<object>), TypeInfoPropertyName = "SystemCollectionsGeneric_ObjectList")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string[]))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Text.Json.JsonElement?))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(string))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(byte[]))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorCode), TypeInfoPropertyName = "ErrorCode2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorDetail))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.Error))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorDetail))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorCode), TypeInfoPropertyName = "ErrorCode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(object))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.V1VoicesGetParametersType), TypeInfoPropertyName = "V1VoicesGetParametersType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.V1VoicesGetParametersGender), TypeInfoPropertyName = "V1VoicesGetParametersGender2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesResponse), TypeInfoPropertyName = "ListVoicesResponse2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.PaginationMeta))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesResponseVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Speechify.GetVoice>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoice))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoiceGender), TypeInfoPropertyName = "GetVoiceGender2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Speechify.GetVoicesModel>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoicesModel))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoiceType), TypeInfoPropertyName = "GetVoiceType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Speechify.GetVoiceLanguage>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoiceLanguage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoicesModelName), TypeInfoPropertyName = "GetVoicesModelName2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoicesModel))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Speechify.GetVoiceLanguage>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoiceType), TypeInfoPropertyName = "GetVoiceType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoice))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Speechify.GetVoicesModel>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<string>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesResponse))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Speechify.GetVoice>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGender), TypeInfoPropertyName = "V1VoicesPostRequestBodyContentMultipartFormDataSchemaGender2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.CreateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.CreateConsentChallengeRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ConsentChallenge))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.CreateVoiceRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.CreateVoiceRequestGender), TypeInfoPropertyName = "CreateVoiceRequestGender2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesType), TypeInfoPropertyName = "ListVoicesType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesGender), TypeInfoPropertyName = "ListVoicesGender2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(bool?))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ErrorCode?), TypeInfoPropertyName = "NullableErrorCode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(int?))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.V1VoicesGetParametersType?), TypeInfoPropertyName = "NullableV1VoicesGetParametersType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.V1VoicesGetParametersGender?), TypeInfoPropertyName = "NullableV1VoicesGetParametersGender2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesResponse?), TypeInfoPropertyName = "NullableListVoicesResponse2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoiceGender?), TypeInfoPropertyName = "NullableGetVoiceGender2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoicesModelName?), TypeInfoPropertyName = "NullableGetVoicesModelName2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoiceType?), TypeInfoPropertyName = "NullableGetVoiceType2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGender?), TypeInfoPropertyName = "NullableV1VoicesPostRequestBodyContentMultipartFormDataSchemaGender2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Speechify.GetVoiceLanguage>))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Speechify.GetVoicesModel>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.GetVoicesModelName?), TypeInfoPropertyName = "NullableGetVoicesModelName2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.CreateVoiceRequestGender?), TypeInfoPropertyName = "NullableCreateVoiceRequestGender2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesType?), TypeInfoPropertyName = "NullableListVoicesType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Speechify.ListVoicesGender?), TypeInfoPropertyName = "NullableListVoicesGender2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<string>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Speechify.GetVoice>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Speechify.GetVoicesModel>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Speechify.GetVoiceLanguage>))]
     internal sealed partial class VoicesSourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -97,6 +104,7 @@ namespace Speechify
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
         public static void AddConverters(global::System.Text.Json.JsonSerializerOptions options)
         {
+            options.Converters.Add(new global::Speechify.JsonConverters.ListVoicesResponseJsonConverter());
             options.Converters.Add(new global::Speechify.JsonConverters.UnixTimestampJsonConverter());
             options.Converters.Add(new LazyEnumJsonConverterFactory());
         }
@@ -123,29 +131,29 @@ namespace Speechify
 
                     || typeToConvert == typeof(global::Speechify.ErrorCode?)
 
-                    || typeToConvert == typeof(global::Speechify.V1VoicesGetParametersType)
-
-                    || typeToConvert == typeof(global::Speechify.V1VoicesGetParametersType?)
-
-                    || typeToConvert == typeof(global::Speechify.V1VoicesGetParametersGender)
-
-                    || typeToConvert == typeof(global::Speechify.V1VoicesGetParametersGender?)
-
                     || typeToConvert == typeof(global::Speechify.GetVoiceGender)
 
                     || typeToConvert == typeof(global::Speechify.GetVoiceGender?)
-
-                    || typeToConvert == typeof(global::Speechify.GetVoicesModelName)
-
-                    || typeToConvert == typeof(global::Speechify.GetVoicesModelName?)
 
                     || typeToConvert == typeof(global::Speechify.GetVoiceType)
 
                     || typeToConvert == typeof(global::Speechify.GetVoiceType?)
 
-                    || typeToConvert == typeof(global::Speechify.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGender)
+                    || typeToConvert == typeof(global::Speechify.GetVoicesModelName)
 
-                    || typeToConvert == typeof(global::Speechify.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGender?);
+                    || typeToConvert == typeof(global::Speechify.GetVoicesModelName?)
+
+                    || typeToConvert == typeof(global::Speechify.CreateVoiceRequestGender)
+
+                    || typeToConvert == typeof(global::Speechify.CreateVoiceRequestGender?)
+
+                    || typeToConvert == typeof(global::Speechify.ListVoicesType)
+
+                    || typeToConvert == typeof(global::Speechify.ListVoicesType?)
+
+                    || typeToConvert == typeof(global::Speechify.ListVoicesGender)
+
+                    || typeToConvert == typeof(global::Speechify.ListVoicesGender?);
             }
 
             public override global::System.Text.Json.Serialization.JsonConverter CreateConverter(
@@ -162,26 +170,6 @@ namespace Speechify
                     return new global::Speechify.JsonConverters.ErrorCodeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Speechify.V1VoicesGetParametersType))
-                {
-                    return new global::Speechify.JsonConverters.V1VoicesGetParametersTypeJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::Speechify.V1VoicesGetParametersType?))
-                {
-                    return new global::Speechify.JsonConverters.V1VoicesGetParametersTypeNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::Speechify.V1VoicesGetParametersGender))
-                {
-                    return new global::Speechify.JsonConverters.V1VoicesGetParametersGenderJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::Speechify.V1VoicesGetParametersGender?))
-                {
-                    return new global::Speechify.JsonConverters.V1VoicesGetParametersGenderNullableJsonConverter();
-                }
-
                 if (typeToConvert == typeof(global::Speechify.GetVoiceGender))
                 {
                     return new global::Speechify.JsonConverters.GetVoiceGenderJsonConverter();
@@ -190,16 +178,6 @@ namespace Speechify
                 if (typeToConvert == typeof(global::Speechify.GetVoiceGender?))
                 {
                     return new global::Speechify.JsonConverters.GetVoiceGenderNullableJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::Speechify.GetVoicesModelName))
-                {
-                    return new global::Speechify.JsonConverters.GetVoicesModelNameJsonConverter();
-                }
-
-                if (typeToConvert == typeof(global::Speechify.GetVoicesModelName?))
-                {
-                    return new global::Speechify.JsonConverters.GetVoicesModelNameNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Speechify.GetVoiceType))
@@ -212,14 +190,44 @@ namespace Speechify
                     return new global::Speechify.JsonConverters.GetVoiceTypeNullableJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Speechify.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGender))
+                if (typeToConvert == typeof(global::Speechify.GetVoicesModelName))
                 {
-                    return new global::Speechify.JsonConverters.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGenderJsonConverter();
+                    return new global::Speechify.JsonConverters.GetVoicesModelNameJsonConverter();
                 }
 
-                if (typeToConvert == typeof(global::Speechify.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGender?))
+                if (typeToConvert == typeof(global::Speechify.GetVoicesModelName?))
                 {
-                    return new global::Speechify.JsonConverters.V1VoicesPostRequestBodyContentMultipartFormDataSchemaGenderNullableJsonConverter();
+                    return new global::Speechify.JsonConverters.GetVoicesModelNameNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.CreateVoiceRequestGender))
+                {
+                    return new global::Speechify.JsonConverters.CreateVoiceRequestGenderJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.CreateVoiceRequestGender?))
+                {
+                    return new global::Speechify.JsonConverters.CreateVoiceRequestGenderNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.ListVoicesType))
+                {
+                    return new global::Speechify.JsonConverters.ListVoicesTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.ListVoicesType?))
+                {
+                    return new global::Speechify.JsonConverters.ListVoicesTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.ListVoicesGender))
+                {
+                    return new global::Speechify.JsonConverters.ListVoicesGenderJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Speechify.ListVoicesGender?))
+                {
+                    return new global::Speechify.JsonConverters.ListVoicesGenderNullableJsonConverter();
                 }
                 throw new global::System.NotSupportedException($"No generated enum converter is registered for '{typeToConvert}'.");
             }

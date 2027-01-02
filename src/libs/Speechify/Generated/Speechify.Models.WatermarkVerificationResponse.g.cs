@@ -4,13 +4,10 @@
 namespace Speechify
 {
     /// <summary>
-    /// The verification answer for one clip.<br/>
-    /// One field, and no confidence score: a score is a gradient, and a public<br/>
-    /// gradient turns "does this carry the mark" into "adjust the clip until<br/>
-    /// the number drops". Use `POST /v1/audio/watermark/detect` if you need it.<br/>
-    /// `watermarked: true` is positive evidence the audio came from Speechify<br/>
-    /// synthesis. `watermarked: false` is the absence of that evidence, not<br/>
-    /// proof of a negative - see the endpoint description.
+    /// What we found in one clip. `watermarked: true` is good evidence that we made it.<br/>
+    /// `watermarked: false` proves nothing. For a confidence score, use `POST<br/>
+    /// /v1/audio/watermark/detect`.<br/>
+    /// Example: {"watermarked":true}
     /// </summary>
     public sealed partial class WatermarkVerificationResponse
     {

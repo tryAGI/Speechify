@@ -4,20 +4,31 @@
 namespace Speechify
 {
     /// <summary>
-    /// Model used for audio synthesis. Defaults to `simba-3.0`, which is streaming-native and multilingual: it officially supports English plus `de-DE`, `es-ES`, `es-MX`, `fr-FR`, `it-IT` and `pt-BR`, and routes each request to its English or its multilingual training based on `language` (falling back to the voice's locale when `language` is omitted). `simba-3.2` is the streaming-native model with the lowest TTFB and richest expressivity, and the recommended Simba 3 model; it is English only, so a non-English voice returns 400.<br/>
-    /// The legacy Simba 1.6 models `simba-english` and `simba-multilingual` are retired from API version `2026-09-21`: naming one returns 400 `model_retired`. Pinning your API version to a date before `2026-09-21` keeps them working until **2026-11-21**, when both are switched off for every API version. Migrate to `simba-3.2` (English) or `simba-3.0` before then; call GET /v1/audio/models to see the set your workspace can select today.<br/>
+    /// Without it you get `simba-3.0`.<br/>
+    /// | Model | Languages |<br/>
+    /// | --- | --- |<br/>
+    /// | `simba-3.5`, recommended | 48, with every voice |<br/>
+    /// | `simba-3.2` | English. A voice in another language returns 400 |<br/>
+    /// | `simba-3.0` | English, German, Spanish, French, Italian, Brazilian Portuguese |<br/>
+    /// `simba-english` and `simba-multilingual` are retired. From API version<br/>
+    /// `2026-09-21` they return `400 model_retired`, and before it they are served by<br/>
+    /// Simba 3.5. `GET /v1/audio/models` lists what you can use.<br/>
     /// Default Value: simba-3.0
     /// </summary>
     public enum GetSpeechRequestModel
     {
         /// <summary>
-        /// it officially supports English plus `de-DE`, `es-ES`, `es-MX`, `fr-FR`, `it-IT` and `pt-BR`, and routes each request to its English or its multilingual training based on `language` (falling back to the voice's locale when `language` is omitted). `simba-3.2` is the streaming-native model with the lowest TTFB and richest expressivity, and the recommended Simba 3 model; it is English only, so a non-English voice returns 400.
+        ///
         /// </summary>
         Simba30,
         /// <summary>
-        /// it officially supports English plus `de-DE`, `es-ES`, `es-MX`, `fr-FR`, `it-IT` and `pt-BR`, and routes each request to its English or its multilingual training based on `language` (falling back to the voice's locale when `language` is omitted). `simba-3.2` is the streaming-native model with the lowest TTFB and richest expressivity, and the recommended Simba 3 model; it is English only, so a non-English voice returns 400.
+        ///
         /// </summary>
         Simba32,
+        /// <summary>
+        ///
+        /// </summary>
+        Simba35,
     }
 
     /// <summary>
@@ -34,6 +45,7 @@ namespace Speechify
             {
                 GetSpeechRequestModel.Simba30 => "simba-3.0",
                 GetSpeechRequestModel.Simba32 => "simba-3.2",
+                GetSpeechRequestModel.Simba35 => "simba-3.5",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -46,6 +58,7 @@ namespace Speechify
             {
                 "simba-3.0" => GetSpeechRequestModel.Simba30,
                 "simba-3.2" => GetSpeechRequestModel.Simba32,
+                "simba-3.5" => GetSpeechRequestModel.Simba35,
                 _ => null,
             };
         }

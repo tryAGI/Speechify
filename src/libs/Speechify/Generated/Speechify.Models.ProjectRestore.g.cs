@@ -4,65 +4,61 @@
 namespace Speechify
 {
     /// <summary>
-    /// The outcome of restoring a purged project: what came back, and what<br/>
-    /// deliberately did not.<br/>
-    /// `restored` counts the resources the purge removed and this call<br/>
-    /// brought back. `still_revoked` counts the credentials the purge revoked<br/>
-    /// and this call left revoked, because re-issuing a credential someone<br/>
-    /// killed would hand back access rather than restore a project. Member<br/>
-    /// grants and pending-invite scopes are in that second group too, but<br/>
-    /// their rows were removed by the purge, so they cannot be counted and<br/>
-    /// appear only in `not_restored_note`.<br/>
-    /// The project comes back ARCHIVED, the state it was purged from, so<br/>
-    /// `archived_at` is always set: nothing dispatches or bills inside it<br/>
-    /// until you unarchive it on purpose.
+    /// A restored project, and what did not come back with it. `still_revoked` counts the<br/>
+    /// keys and other credentials that stay revoked. Member grants and invites stay ended<br/>
+    /// too, and are only named in `not_restored_note`. The project comes back archived,<br/>
+    /// until you unarchive it.<br/>
+    /// Example: {"id":"proj_01jqr8x9zg5k2m3n4p5q6r7s8t","name":"Staging","purged_at":"2026-08-01T09:14:22Z","archived_at":"2026-07-31T16:02:10Z","still_revoked":{"api_keys":2,"service_accounts":1,"credentials":1,"webhook_endpoints":0},"not_restored_note":"Credentials this project\u0027s purge revoked stay revoked and access it cleared stays cleared: API keys, service accounts, vault credentials and webhook endpoints are not re-issued, and member grants and pending-invite scopes are not restored. Re-create the credentials and re-grant the members this project still needs."}
     /// </summary>
     public sealed partial class ProjectRestore
     {
         /// <summary>
-        ///
+        /// Example: proj_01jqr8x9zg5k2m3n4p5q6r7s8t
         /// </summary>
+        /// <example>proj_01jqr8x9zg5k2m3n4p5q6r7s8t</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         public string? Id { get; set; }
 
         /// <summary>
-        ///
+        /// Example: Staging
         /// </summary>
+        /// <example>Staging</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
         public string? Name { get; set; }
 
         /// <summary>
-        /// When the purge this call walked back happened.
+        /// When the project was purged.<br/>
+        /// Example: 2026-08-01T09:14:22Z
         /// </summary>
+        /// <example>2026-08-01T09:14:22Z</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("purged_at")]
         public global::System.DateTime? PurgedAt { get; set; }
 
         /// <summary>
         /// When the project was archived. Always set on a restore: a project<br/>
-        /// comes back suspended, never live.
+        /// comes back suspended, never live.<br/>
+        /// Example: 2026-07-31T16:02:10Z
         /// </summary>
+        /// <example>2026-07-31T16:02:10Z</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("archived_at")]
         public global::System.DateTime? ArchivedAt { get; set; }
 
         /// <summary>
-        /// What a restore brought back, by kind. Every field is a real count,<br/>
-        /// including zero.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("restored")]
-        public global::Speechify.ProjectRestoredCounts? Restored { get; set; }
-
-        /// <summary>
         /// What the restore deliberately left revoked: the credentials the purge<br/>
-        /// killed. Every field is a real count, including zero.
+        /// killed. Every field is a real count, including zero.<br/>
+        /// Example: {"api_keys":2,"service_accounts":1,"credentials":1,"webhook_endpoints":0}
         /// </summary>
+        /// <example>{"api_keys":2,"service_accounts":1,"credentials":1,"webhook_endpoints":0}</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("still_revoked")]
         public global::Speechify.ProjectStillRevokedCounts? StillRevoked { get; set; }
 
         /// <summary>
         /// A plain-language statement of what a restore does not bring back.<br/>
         /// Constant text, meant to be shown to a person; branch on<br/>
-        /// `still_revoked` rather than parsing it.
+        /// `still_revoked` rather than parsing it.<br/>
+        /// Example: Credentials this project's purge revoked stay revoked and access it cleared stays cleared.
         /// </summary>
+        /// <example>Credentials this project's purge revoked stay revoked and access it cleared stays cleared.</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("not_restored_note")]
         public string? NotRestoredNote { get; set; }
 
@@ -75,27 +71,31 @@ namespace Speechify
         /// <summary>
         /// Initializes a new instance of the <see cref="ProjectRestore" /> class.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
+        /// <param name="id">
+        /// Example: proj_01jqr8x9zg5k2m3n4p5q6r7s8t
+        /// </param>
+        /// <param name="name">
+        /// Example: Staging
+        /// </param>
         /// <param name="purgedAt">
-        /// When the purge this call walked back happened.
+        /// When the project was purged.<br/>
+        /// Example: 2026-08-01T09:14:22Z
         /// </param>
         /// <param name="archivedAt">
         /// When the project was archived. Always set on a restore: a project<br/>
-        /// comes back suspended, never live.
-        /// </param>
-        /// <param name="restored">
-        /// What a restore brought back, by kind. Every field is a real count,<br/>
-        /// including zero.
+        /// comes back suspended, never live.<br/>
+        /// Example: 2026-07-31T16:02:10Z
         /// </param>
         /// <param name="stillRevoked">
         /// What the restore deliberately left revoked: the credentials the purge<br/>
-        /// killed. Every field is a real count, including zero.
+        /// killed. Every field is a real count, including zero.<br/>
+        /// Example: {"api_keys":2,"service_accounts":1,"credentials":1,"webhook_endpoints":0}
         /// </param>
         /// <param name="notRestoredNote">
         /// A plain-language statement of what a restore does not bring back.<br/>
         /// Constant text, meant to be shown to a person; branch on<br/>
-        /// `still_revoked` rather than parsing it.
+        /// `still_revoked` rather than parsing it.<br/>
+        /// Example: Credentials this project's purge revoked stay revoked and access it cleared stays cleared.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -105,7 +105,6 @@ namespace Speechify
             string? name,
             global::System.DateTime? purgedAt,
             global::System.DateTime? archivedAt,
-            global::Speechify.ProjectRestoredCounts? restored,
             global::Speechify.ProjectStillRevokedCounts? stillRevoked,
             string? notRestoredNote)
         {
@@ -113,7 +112,6 @@ namespace Speechify
             this.Name = name;
             this.PurgedAt = purgedAt;
             this.ArchivedAt = archivedAt;
-            this.Restored = restored;
             this.StillRevoked = stillRevoked;
             this.NotRestoredNote = notRestoredNote;
         }

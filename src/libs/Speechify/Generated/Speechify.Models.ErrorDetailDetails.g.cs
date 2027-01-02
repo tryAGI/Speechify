@@ -4,12 +4,8 @@
 namespace Speechify
 {
     /// <summary>
-    /// Structured, endpoint-specific context beyond the flat<br/>
-    /// `fields` map. Present only on the few errors that carry<br/>
-    /// it (e.g. the `used_by` referrer list on a credential<br/>
-    /// delete-conflict); its shape depends on the error `code`.<br/>
-    /// Clients that don't recognise a `details` shape can ignore<br/>
-    /// it - the `code` + `message` contract is unchanged.
+    /// More about the problem, on the few errors that have more to say. What is in it<br/>
+    /// depends on the `code`. You can ignore what you do not know.
     /// </summary>
     public sealed partial class ErrorDetailDetails
     {

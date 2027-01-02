@@ -4,12 +4,9 @@
 namespace Speechify
 {
     /// <summary>
-    /// Per-field validation errors as `path -&gt; message`. Only<br/>
-    /// present on 400 responses caused by request validation<br/>
-    /// (typically code=`validation_failed`). Keys are field<br/>
-    /// paths in dotted/bracket notation; values are short<br/>
-    /// human explanations safe to inline-surface next to the<br/>
-    /// offending form field.
+    /// What is wrong with each field, by its path. Only on a 400 for a field, mostly<br/>
+    /// with `validation_failed`.<br/>
+    /// Example: {"tools[0].config.url":"must be a valid URL","tools[0].config.method":"must be POST or GET"}
     /// </summary>
     public sealed partial class ErrorDetailFields
     {

@@ -4,25 +4,21 @@
 namespace Speechify
 {
     /// <summary>
-    /// The watermark detector's answer for one clip.<br/>
-    /// `watermarked: true` is positive evidence the audio came from Speechify<br/>
-    /// synthesis. `watermarked: false` is the absence of that evidence, not<br/>
-    /// proof of a negative - see the endpoint description for the three reasons<br/>
-    /// genuinely Speechify-generated audio can come back unmarked.
+    /// What we found in one clip. `watermarked: true` is good evidence that we made it.<br/>
+    /// `watermarked: false` proves nothing.<br/>
+    /// Example: {"watermarked":true,"confidence":0.98}
     /// </summary>
     public sealed partial class WatermarkDetectionResponse
     {
         /// <summary>
-        /// Whether the clip carries the watermark, i.e. whether `confidence`<br/>
-        /// cleared the service's configured bar.
+        /// Whether the clip carries our watermark.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("watermarked")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required bool Watermarked { get; set; }
 
         /// <summary>
-        /// The detector's score for this clip, in [0, 1]. Comparable only<br/>
-        /// between checks made against the same detector version.
+        /// How sure we are, from 0 to 1. The numbers can shift when we update the detector.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("confidence")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -38,12 +34,10 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="WatermarkDetectionResponse" /> class.
         /// </summary>
         /// <param name="watermarked">
-        /// Whether the clip carries the watermark, i.e. whether `confidence`<br/>
-        /// cleared the service's configured bar.
+        /// Whether the clip carries our watermark.
         /// </param>
         /// <param name="confidence">
-        /// The detector's score for this clip, in [0, 1]. Comparable only<br/>
-        /// between checks made against the same detector version.
+        /// How sure we are, from 0 to 1. The numbers can shift when we update the detector.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
