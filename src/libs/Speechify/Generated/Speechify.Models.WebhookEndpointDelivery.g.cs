@@ -4,45 +4,48 @@
 namespace Speechify
 {
     /// <summary>
-    /// One row of an endpoint's delivery log. One row per (endpoint, event,<br/>
-    /// resource); updated in place across retry attempts. Each row records the<br/>
-    /// exact request payload + signed headers Speechify sent and the response<br/>
-    /// your server returned, so you can verify the signature and debug failures.
+    /// One event that we sent to an endpoint, updated when we try again. It has exactly<br/>
+    /// what we sent and what your server answered, so you can check the signature and find<br/>
+    /// a problem.
     /// </summary>
     public sealed partial class WebhookEndpointDelivery
     {
         /// <summary>
-        /// Prefixed delivery id (`whd_&lt;26 char Crockford base32&gt;`).
+        /// The id of the delivery.<br/>
+        /// Example: whd_01krzmwm42h2hpk18sxc1hf937
         /// </summary>
+        /// <example>whd_01krzmwm42h2hpk18sxc1hf937</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Id { get; set; }
 
         /// <summary>
-        /// The endpoint this delivery targeted (`whe_…`).
+        /// The endpoint we sent it to.<br/>
+        /// Example: whe_01kwxwcbyb6wk952swa0432cf1
         /// </summary>
+        /// <example>whe_01kwxwcbyb6wk952swa0432cf1</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("webhook_endpoint_id")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string WebhookEndpointId { get; set; }
 
         /// <summary>
-        /// The event type delivered (see `WebhookEventType`).
+        /// The type of the event.<br/>
+        /// Example: project.spend_budget.warning
         /// </summary>
+        /// <example>project.spend_budget.warning</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("event")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Event { get; set; }
 
         /// <summary>
-        /// The destination URL at delivery time.
+        /// The address at that time.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("url")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Url { get; set; }
 
         /// <summary>
-        /// Lifecycle of a post-call webhook delivery row. The sender<br/>
-        /// updates the same row across retries so the UI always sees the<br/>
-        /// latest outcome.
+        /// How the delivery went. It changes when we try again.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Speechify.JsonConverters.WebhookDeliveryStatusJsonConverter))]
@@ -82,8 +85,8 @@ namespace Speechify
         public required global::System.DateTime CreatedAt { get; set; }
 
         /// <summary>
-        /// The verbatim payload the `Speechify-Signature` HMAC was computed over<br/>
-        /// (as `&lt;t&gt;.&lt;raw_body&gt;`).
+        /// Exactly what we sent. The signature is made from the timestamp, a dot and this<br/>
+        /// text.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("request_body")]
         public string? RequestBody { get; set; }
@@ -95,7 +98,7 @@ namespace Speechify
         public global::System.Collections.Generic.Dictionary<string, string>? RequestHeaders { get; set; }
 
         /// <summary>
-        /// Your server's response body on the most recent attempt (truncated to 8 KiB).
+        /// What your server answered the last time, up to 8 KiB.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("last_response_body")]
         public string? LastResponseBody { get; set; }
@@ -116,21 +119,22 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="WebhookEndpointDelivery" /> class.
         /// </summary>
         /// <param name="id">
-        /// Prefixed delivery id (`whd_&lt;26 char Crockford base32&gt;`).
+        /// The id of the delivery.<br/>
+        /// Example: whd_01krzmwm42h2hpk18sxc1hf937
         /// </param>
         /// <param name="webhookEndpointId">
-        /// The endpoint this delivery targeted (`whe_…`).
+        /// The endpoint we sent it to.<br/>
+        /// Example: whe_01kwxwcbyb6wk952swa0432cf1
         /// </param>
         /// <param name="event">
-        /// The event type delivered (see `WebhookEventType`).
+        /// The type of the event.<br/>
+        /// Example: project.spend_budget.warning
         /// </param>
         /// <param name="url">
-        /// The destination URL at delivery time.
+        /// The address at that time.
         /// </param>
         /// <param name="status">
-        /// Lifecycle of a post-call webhook delivery row. The sender<br/>
-        /// updates the same row across retries so the UI always sees the<br/>
-        /// latest outcome.
+        /// How the delivery went. It changes when we try again.
         /// </param>
         /// <param name="attemptCount"></param>
         /// <param name="createdAt"></param>
@@ -138,14 +142,14 @@ namespace Speechify
         /// <param name="lastStatusCode"></param>
         /// <param name="lastError"></param>
         /// <param name="requestBody">
-        /// The verbatim payload the `Speechify-Signature` HMAC was computed over<br/>
-        /// (as `&lt;t&gt;.&lt;raw_body&gt;`).
+        /// Exactly what we sent. The signature is made from the timestamp, a dot and this<br/>
+        /// text.
         /// </param>
         /// <param name="requestHeaders">
         /// Headers sent, including `Speechify-Signature` / `Speechify-Event` / `Speechify-Delivery-Id`.
         /// </param>
         /// <param name="lastResponseBody">
-        /// Your server's response body on the most recent attempt (truncated to 8 KiB).
+        /// What your server answered the last time, up to 8 KiB.
         /// </param>
         /// <param name="lastResponseHeaders"></param>
 #if NET7_0_OR_GREATER

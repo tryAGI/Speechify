@@ -10,7 +10,7 @@ namespace Speechify
     public sealed partial class ProjectsClient : global::Speechify.IProjectsClient, global::System.IDisposable
     {
         /// <summary>
-        /// https://api.speechify.ai
+        ///
         /// </summary>
         public const string DefaultBaseUrl = "https://api.speechify.ai/";
 

@@ -21,25 +21,25 @@ namespace Speechify.JsonConverters
                             throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Speechify.SpeechStreamEventDiscriminator)}");
             var discriminator = global::System.Text.Json.JsonSerializer.Deserialize(ref readerCopy, discriminatorTypeInfo);
 
-            global::Speechify.SpeechStreamEventVariant1? speechChunk = default;
+            global::Speechify.SpeechChunkEvent? speechChunk = default;
             if (discriminator?.Type == global::Speechify.SpeechStreamEventDiscriminatorType.SpeechChunk)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechStreamEventVariant1), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechStreamEventVariant1> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Speechify.SpeechStreamEventVariant1)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechChunkEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechChunkEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Speechify.SpeechChunkEvent)}");
                 speechChunk = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Speechify.SpeechStreamEventVariant2? speechDone = default;
+            global::Speechify.SpeechDoneEvent? speechDone = default;
             if (discriminator?.Type == global::Speechify.SpeechStreamEventDiscriminatorType.SpeechDone)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechStreamEventVariant2), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechStreamEventVariant2> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Speechify.SpeechStreamEventVariant2)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechDoneEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechDoneEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Speechify.SpeechDoneEvent)}");
                 speechDone = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
-            global::Speechify.SpeechStreamEventVariant3? speechError = default;
+            global::Speechify.SpeechErrorEvent? speechError = default;
             if (discriminator?.Type == global::Speechify.SpeechStreamEventDiscriminatorType.SpeechError)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechStreamEventVariant3), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechStreamEventVariant3> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Speechify.SpeechStreamEventVariant3)}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechErrorEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechErrorEvent> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Speechify.SpeechErrorEvent)}");
                 speechError = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
 
@@ -66,20 +66,20 @@ namespace Speechify.JsonConverters
 
             if (value.IsSpeechChunk)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechStreamEventVariant1), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechStreamEventVariant1?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Speechify.SpeechStreamEventVariant1).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechChunkEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechChunkEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Speechify.SpeechChunkEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSpeechChunk(), typeInfo);
             }
             else if (value.IsSpeechDone)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechStreamEventVariant2), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechStreamEventVariant2?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Speechify.SpeechStreamEventVariant2).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechDoneEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechDoneEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Speechify.SpeechDoneEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSpeechDone(), typeInfo);
             }
             else if (value.IsSpeechError)
             {
-                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechStreamEventVariant3), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechStreamEventVariant3?> ??
-                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Speechify.SpeechStreamEventVariant3).Name}");
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Speechify.SpeechErrorEvent), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Speechify.SpeechErrorEvent?> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Speechify.SpeechErrorEvent).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSpeechError(), typeInfo);
             }
         }

@@ -4,31 +4,23 @@
 namespace Speechify
 {
     /// <summary>
-    /// The catalog of text-to-speech models available for synthesis. The list<br/>
-    /// is scoped to your workspace's API version: a model retired at or before<br/>
-    /// it is absent here and returns 400 `model_retired` from the synthesis<br/>
-    /// endpoints, so what this returns is exactly what you can call. The<br/>
-    /// example below is the catalog at the current version - a workspace pinned<br/>
-    /// before `2026-09-21` also sees `simba-english` and `simba-multilingual`,<br/>
-    /// each carrying `retired_at` and the `sunset_at` date its pin expires<br/>
-    /// against.
+    /// The speech models your workspace can use. A model retired in your API version is not<br/>
+    /// in the list, and returns `400 model_retired` when you name it.<br/>
+    /// Example: {"models":[{"id":"simba-3.0","name":"Simba 3.0","default":true,"recommended":false,"deprecated":false,"description":"Streaming-native model serving both English and multilingual synthesis under one id: English, German, Spanish, French, Italian and Portuguese, routed by the request \u0060language\u0060. The default when a request omits \u0060model\u0060.","languages":["en","de-DE","es-ES","es-MX","fr-FR","it-IT","pt-BR"],"endpoints":["/v1/audio/speech","/v1/audio/stream","/v1/audio/stream/with-timestamps"],"curated_voices":false,"english_voices_only":false,"pronunciation_languages":[]},{"id":"simba-3.2","name":"Simba 3.2","default":false,"recommended":false,"deprecated":false,"description":"Streaming-native English model. Serves every English voice in the catalog, your workspace\u0027s own cloned voices included. Use \u0060simba-3.5\u0060 for any other language.","languages":["en"],"endpoints":["/v1/audio/speech","/v1/audio/stream","/v1/audio/stream/with-timestamps"],"curated_voices":false,"english_voices_only":true,"pronunciation_languages":[]},{"id":"simba-3.5","name":"Simba 3.5","default":false,"recommended":true,"deprecated":false,"description":"Streaming-native model covering 48 languages under one id, English included, routed by the request \u0060language\u0060. Accepted on /v1/audio/speech, /v1/audio/stream, /v1/audio/stream/with-timestamps and the /v1/audio/stream/ws input stream.","languages":["en","ar","be","bn","bs","ca","cs","da","de","el","es","fa","fi","fr","gu","he","hi","hr","hu","id","it","ja","ka","kk","ko","la","mr","ms","my","nl","no","pl","pt","ro","ru","sk","sl","sr","sv","ta","te","th","tl","tr","uk","ur","vi","zh"],"endpoints":["/v1/audio/speech","/v1/audio/stream","/v1/audio/stream/with-timestamps"],"curated_voices":false,"english_voices_only":false,"pronunciation_languages":["en","ar","be","bn","bs","ca","cs","da","de","el","es","fa","fi","fr","gu","he","hi","hr","hu","id","it","ja","ka","kk","ko","la","mr","ms","my","nl","no","pl","pt","ro","ru","sk","sl","sr","sv","ta","te","th","tl","tr","uk","ur","vi","zh"]}],"dialogue_models":[{"id":"simba-dialogue-1.0","name":"Simba Dialogue 1.0","default":true,"recommended":false,"deprecated":false,"description":"Multi-speaker model that renders a speaker-attributed script as one conversation with natural turn-taking.","languages":["en"],"endpoints":["/v1/audio/dialogue"],"curated_voices":false,"english_voices_only":true,"pronunciation_languages":[]}]}
     /// </summary>
     public sealed partial class ModelsResponse
     {
         /// <summary>
-        /// The models selectable on the single-utterance synthesis endpoints.
+        /// The models for one speaker.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("models")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required global::System.Collections.Generic.IList<global::Speechify.Model> Models { get; set; }
 
         /// <summary>
-        /// The multi-speaker models selectable on POST /v1/audio/dialogue.<br/>
-        /// Disjoint from `models`: a dialogue model consumes a<br/>
-        /// speaker-attributed script rather than one utterance, so it is<br/>
-        /// rejected on the single-utterance endpoints and vice versa. Its<br/>
-        /// `default` marks the model that endpoint resolves to when a request<br/>
-        /// omits `model`, independently of the `models` default.
+        /// Models for more than one speaker. They work only on `POST /v1/audio/dialogue`,<br/>
+        /// and the models in `models` do not work there. `default` marks the one you get<br/>
+        /// without `model`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("dialogue_models")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -44,15 +36,12 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="ModelsResponse" /> class.
         /// </summary>
         /// <param name="models">
-        /// The models selectable on the single-utterance synthesis endpoints.
+        /// The models for one speaker.
         /// </param>
         /// <param name="dialogueModels">
-        /// The multi-speaker models selectable on POST /v1/audio/dialogue.<br/>
-        /// Disjoint from `models`: a dialogue model consumes a<br/>
-        /// speaker-attributed script rather than one utterance, so it is<br/>
-        /// rejected on the single-utterance endpoints and vice versa. Its<br/>
-        /// `default` marks the model that endpoint resolves to when a request<br/>
-        /// omits `model`, independently of the `models` default.
+        /// Models for more than one speaker. They work only on `POST /v1/audio/dialogue`,<br/>
+        /// and the models in `models` do not work there. `default` marks the one you get<br/>
+        /// without `model`.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

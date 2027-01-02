@@ -4,7 +4,7 @@
 namespace Speechify
 {
     /// <summary>
-    /// The codec of the audio data
+    /// The format of the audio.
     /// </summary>
     public enum GetSpeechResponseAudioFormat
     {

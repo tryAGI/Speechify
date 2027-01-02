@@ -4,26 +4,22 @@
 namespace Speechify
 {
     /// <summary>
-    /// GetStreamOptionsRequest is the wrapper for request parameters to the client
+    /// How loud it is, and how it reads numbers.
     /// </summary>
     public sealed partial class GetStreamOptionsRequest
     {
         /// <summary>
-        /// Determines whether to normalize the audio loudness to a standard level.<br/>
-        /// When enabled, loudness normalization aligns the audio output to the following standards:<br/>
-        /// Integrated loudness: -14 LUFS<br/>
-        /// True peak: -2 dBTP<br/>
-        /// Loudness range: 7 LU<br/>
-        /// If disabled, the audio loudness will match the original loudness of the selected voice, which may vary significantly and be either too quiet or too loud.<br/>
-        /// Enabling loudness normalization can increase latency due to additional processing required for audio level adjustments.<br/>
+        /// Brings every voice to the same loudness: -14 LUFS, a true peak of -2 dBTP and a<br/>
+        /// range of 7 LU. It adds some waiting time. Without it, the audio is as loud as<br/>
+        /// the voice was recorded, which can be quiet or loud.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("loudness_normalization")]
         public bool? LoudnessNormalization { get; set; }
 
         /// <summary>
-        /// Determines whether to normalize the text. If enabled, it will transform numbers, dates, etc. into words. For example, "55" is normalized into "fifty five".<br/>
-        /// This can increase latency due to additional processing required for text normalization.<br/>
+        /// Turns numbers, dates and the like into words: "55" becomes "fifty five". It adds<br/>
+        /// some waiting time.<br/>
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("text_normalization")]
@@ -39,18 +35,14 @@ namespace Speechify
         /// Initializes a new instance of the <see cref="GetStreamOptionsRequest" /> class.
         /// </summary>
         /// <param name="loudnessNormalization">
-        /// Determines whether to normalize the audio loudness to a standard level.<br/>
-        /// When enabled, loudness normalization aligns the audio output to the following standards:<br/>
-        /// Integrated loudness: -14 LUFS<br/>
-        /// True peak: -2 dBTP<br/>
-        /// Loudness range: 7 LU<br/>
-        /// If disabled, the audio loudness will match the original loudness of the selected voice, which may vary significantly and be either too quiet or too loud.<br/>
-        /// Enabling loudness normalization can increase latency due to additional processing required for audio level adjustments.<br/>
+        /// Brings every voice to the same loudness: -14 LUFS, a true peak of -2 dBTP and a<br/>
+        /// range of 7 LU. It adds some waiting time. Without it, the audio is as loud as<br/>
+        /// the voice was recorded, which can be quiet or loud.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="textNormalization">
-        /// Determines whether to normalize the text. If enabled, it will transform numbers, dates, etc. into words. For example, "55" is normalized into "fifty five".<br/>
-        /// This can increase latency due to additional processing required for text normalization.<br/>
+        /// Turns numbers, dates and the like into words: "55" becomes "fifty five". It adds<br/>
+        /// some waiting time.<br/>
         /// Default Value: false
         /// </param>
 #if NET7_0_OR_GREATER
